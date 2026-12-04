@@ -1,0 +1,13 @@
+# Netlify: builds the React app into dist/ and serves /api/* from netlify/functions/.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  # Gemini is only loaded when USE_GEMINI=true; keep it out of the bundle step otherwise.
+  external_node_modules = ["@google/genai"]

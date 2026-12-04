@@ -6,3 +6,4 @@ DerivedData/
 # Web app
 node_modules/
 dist/
+.netlify/
