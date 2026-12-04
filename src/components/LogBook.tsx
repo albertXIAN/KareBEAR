@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Printer, Plus, Trash2, X, TrendingUp, TrendingDown, Minus, Lock } from 'lucide-react';
 import { useCareStore } from '../context/CareStoreContext.tsx';
+import { MoodFace, HurtFace, HURT_LEVELS } from './SimpleFace.tsx';
 import {
-  HURT_FACES,
   MOOD_OPTIONS,
   MoodEntry,
   MoodKey,
@@ -40,18 +40,19 @@ const EntryRow: React.FC<{ entry: MoodEntry; childName: string; onDelete: () => 
   return (
     <li className="py-3 flex items-start gap-3 break-inside-avoid">
       <span
-        className={`${m.tint} shrink-0 w-12 h-12 rounded-2xl flex items-center justify-center text-2xl`}
+        className="shrink-0 w-12 h-12 flex items-center justify-center"
         aria-hidden="true"
       >
-        {m.emoji}
+        <MoodFace mood={entry.mood} size={44} />
       </span>
       <div className="flex-1 min-w-0 space-y-1">
         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
           <span className="text-sm font-extrabold text-ink">{formatEntryTime(entry)}</span>
           <span className="text-sm font-bold text-ink">{m.parentLabel}</span>
           {typeof entry.hurt === 'number' && (
-            <span className="text-xs font-bold text-coral-ink">
-              Hurt {entry.hurt}/5 {HURT_FACES[entry.hurt]}
+            <span className="inline-flex items-center gap-1 text-xs font-bold text-coral-ink">
+              <HurtFace level={entry.hurt} size={16} />
+              Hurt {entry.hurt}/5
             </span>
           )}
           {flagged && (
@@ -125,7 +126,7 @@ const AddNoteForm: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                 mood === m.key ? `${m.tint} border-periwinkle-deep` : 'bg-white border-periwinkle'
               }`}
             >
-              <span aria-hidden="true">{m.emoji} </span>
+              <MoodFace mood={m.key} size={20} className="inline-block align-middle mr-1" />
               {m.parentLabel}
             </button>
           ))}
@@ -158,18 +159,18 @@ const AddNoteForm: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       <fieldset className="space-y-2">
         <legend className="text-xs font-bold text-ink-soft mb-1">Pain level (optional)</legend>
         <div className="flex gap-1.5">
-          {HURT_FACES.map((face, level) => (
+          {HURT_LEVELS.map((level) => (
             <button
-              key={face}
+              key={level}
               type="button"
               aria-pressed={hurt === level}
               aria-label={`Pain ${level} of 5`}
               onClick={() => setHurt(hurt === level ? null : level)}
-              className={`flex-1 min-h-11 rounded-xl text-xl border-2 cursor-pointer ${
+              className={`flex-1 min-h-11 rounded-xl py-1 flex flex-col items-center border-2 cursor-pointer ${
                 hurt === level ? 'bg-coral-soft border-coral-ink' : 'bg-white border-periwinkle'
               }`}
             >
-              {face}
+              <HurtFace level={level} size={26} />
               <span className="block text-[10px] font-bold text-ink-soft">{level}</span>
             </button>
           ))}
@@ -272,7 +273,7 @@ export const LogBookView: React.FC = () => {
             <ul className="space-y-1.5" aria-label="Moods this week">
               {summary.moodCounts.map(({ option, count }) => (
                 <li key={option.key} className="flex items-center gap-2">
-                  <span className="w-6 text-lg text-center" aria-hidden="true">{option.emoji}</span>
+                  <MoodFace mood={option.key} size={24} className="shrink-0" />
                   <span className="w-24 text-xs font-bold text-ink">{option.parentLabel}</span>
                   <span className="flex-1 h-3 rounded-full bg-white/70 border border-butter overflow-hidden" aria-hidden="true">
                     <span className={`block h-full ${option.tint}`} style={{ width: `${(count / maxCount) * 100}%` }} />
@@ -301,7 +302,8 @@ export const LogBookView: React.FC = () => {
                   <div>
                     <p className="text-xs font-extrabold uppercase tracking-wider text-ink-soft mb-1">Highest pain</p>
                     <p className="text-sm font-semibold text-ink">
-                      {HURT_FACES[summary.highestHurt]} {summary.highestHurt} out of 5
+                      <HurtFace level={summary.highestHurt} size={20} className="inline-block align-middle mr-1" />
+                      {summary.highestHurt} out of 5
                     </p>
                   </div>
                 )}

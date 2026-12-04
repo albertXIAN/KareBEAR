@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Volume2, ArrowLeft, Check } from 'lucide-react';
 import { useCareStore } from '../context/CareStoreContext.tsx';
 import { BearBadge } from './BearArt.tsx';
+import { MoodFace, HurtFace, HURT_LEVELS } from './SimpleFace.tsx';
 import {
-  HURT_FACES,
   MOOD_OPTIONS,
   MoodKey,
   SYMPTOM_OPTIONS,
@@ -114,7 +114,7 @@ export const FeelingsCheckIn: React.FC = () => {
                 onClick={() => pickMood(m.key)}
                 className={`${m.tint} rounded-2xl min-h-20 px-1 py-2 flex flex-col items-center justify-center gap-1 border-2 border-transparent hover:border-periwinkle-deep focus-visible:outline-3 focus-visible:outline-ink transition cursor-pointer`}
               >
-                <span className="text-3xl leading-none" aria-hidden="true">{m.emoji}</span>
+                <MoodFace mood={m.key} size={44} />
                 <span className="text-[11px] sm:text-xs font-bold text-ink leading-tight text-center">{m.childLabel}</span>
               </button>
             ))}
@@ -122,7 +122,8 @@ export const FeelingsCheckIn: React.FC = () => {
 
           {last && (
             <p className="text-xs font-semibold text-ink-soft">
-              Last time ({formatEntryTime(last)}): {moodOption(last.mood).emoji} {moodOption(last.mood).childLabel}
+              <MoodFace mood={last.mood} size={20} className="inline-block align-middle mr-1" />
+              Last time ({formatEntryTime(last)}): {moodOption(last.mood).childLabel}
             </p>
           )}
         </>
@@ -141,7 +142,8 @@ export const FeelingsCheckIn: React.FC = () => {
             </button>
             <div className="flex-1">
               <p className="text-xs font-extrabold uppercase tracking-wider text-coral-ink">
-                {moodOption(mood).emoji} {moodOption(mood).childLabel}
+                <MoodFace mood={mood} size={18} className="inline-block align-text-bottom mr-1" />
+                {moodOption(mood).childLabel}
               </p>
               <h3 id="feelings-title" className="text-xl font-extrabold text-ink mt-0.5">
                 Does anything feel yucky?
@@ -179,19 +181,19 @@ export const FeelingsCheckIn: React.FC = () => {
                 <HearButton text={`${hurtQuestion} Tap a face. The first face means no hurt. The last face means the biggest hurt.`} />
               </div>
               <div role="radiogroup" aria-labelledby="hurt-label" className="grid grid-cols-6 gap-1.5">
-                {HURT_FACES.map((face, level) => (
+                {HURT_LEVELS.map((level) => (
                   <button
-                    key={face}
+                    key={level}
                     type="button"
                     role="radio"
                     aria-checked={hurt === level}
                     aria-label={level === 0 ? 'No hurt' : level === 5 ? 'Biggest hurt' : `Hurt level ${level} of 5`}
                     onClick={() => setHurt(level)}
-                    className={`min-h-12 rounded-xl text-2xl border-2 transition cursor-pointer ${
+                    className={`min-h-12 rounded-xl flex items-center justify-center border-2 transition cursor-pointer ${
                       hurt === level ? 'bg-white border-ink' : 'bg-white/70 border-transparent hover:border-coral'
                     }`}
                   >
-                    {face}
+                    <HurtFace level={level} size={34} />
                   </button>
                 ))}
               </div>

@@ -27,7 +27,6 @@ export interface MoodEntry {
 
 export interface MoodOption {
   key: MoodKey;
-  emoji: string;
   /** Words a 5–8 year old would use. */
   childLabel: string;
   /** Plain words for the grown-up log. */
@@ -39,11 +38,11 @@ export interface MoodOption {
 }
 
 export const MOOD_OPTIONS: MoodOption[] = [
-  { key: 'great', emoji: '😄', childLabel: 'Super good', parentLabel: 'Great', tint: 'bg-mint', score: 5 },
-  { key: 'okay', emoji: '🙂', childLabel: 'Okay', parentLabel: 'Okay', tint: 'bg-mint-soft', score: 4 },
-  { key: 'meh', emoji: '😐', childLabel: 'So-so', parentLabel: 'So-so', tint: 'bg-butter', score: 3 },
-  { key: 'sad', emoji: '😢', childLabel: 'Sad', parentLabel: 'Sad or upset', tint: 'bg-lilac', score: 2 },
-  { key: 'hurting', emoji: '😣', childLabel: 'It hurts', parentLabel: 'In pain', tint: 'bg-coral', score: 1 },
+  { key: 'great', childLabel: 'Super good', parentLabel: 'Great', tint: 'bg-mint', score: 5 },
+  { key: 'okay', childLabel: 'Okay', parentLabel: 'Okay', tint: 'bg-mint-soft', score: 4 },
+  { key: 'meh', childLabel: 'So-so', parentLabel: 'So-so', tint: 'bg-butter', score: 3 },
+  { key: 'sad', childLabel: 'Sad', parentLabel: 'Sad or upset', tint: 'bg-lilac', score: 2 },
+  { key: 'hurting', childLabel: 'It hurts', parentLabel: 'In pain', tint: 'bg-coral', score: 1 },
 ];
 
 export interface SymptomOption {
@@ -63,8 +62,6 @@ export const SYMPTOM_OPTIONS: SymptomOption[] = [
   { key: 'sleepy', emoji: '😴', childLabel: 'I feel sleepy', parentLabel: 'Very tired' },
   { key: 'cantSleep', emoji: '🌙', childLabel: "I can't sleep", parentLabel: 'Trouble sleeping' },
 ];
-
-export const HURT_FACES = ['😊', '🙂', '😐', '😟', '😣', '😭'] as const;
 
 const MOOD_KEYS = new Set<string>(MOOD_OPTIONS.map((m) => m.key));
 const SYMPTOM_KEYS = new Set<string>(SYMPTOM_OPTIONS.map((s) => s.key));
