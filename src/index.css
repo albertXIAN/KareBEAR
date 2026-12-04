@@ -1,18 +1,98 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/PlusJakartaSans-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/PlusJakartaSans-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/PlusJakartaSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/PlusJakartaSans-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-display: swap;
+}
+
+/* Palette sampled from design/References/palette.png (see PALETTE.md). Matches KareBear/Theme.swift. */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-rounded, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Swatches: buttons, accents, outlines */
+  --color-lilac: #F5CCFF;
+  --color-mint: #C9FDD9;
+  --color-periwinkle: #ABCAFF;
+  --color-coral: #FFB3B1;
+  --color-butter: #FFE4AE;
+
+  /* Same hues lifted 58% toward white: large areas */
+  --color-lilac-soft: #FBEAFF;
+  --color-mint-soft: #E8FEEF;
+  --color-periwinkle-soft: #DCE9FF;
+  --color-coral-soft: #FFDFDE;
+  --color-butter-soft: #FFF4DD;
+
+  /* Pressed/hover and selected outlines */
+  --color-periwinkle-strong: #94B8F5;
+  --color-periwinkle-deep: #6F97E0;
+
+  /* Text: darkened hues, since white fails contrast on every swatch */
+  --color-ink: #2B3340;
+  --color-ink-soft: #3D4960;
+  --color-mint-ink: #405145;
+  --color-coral-ink: #614443;
+}
+
 @layer base {
   :root {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    color: #163835;
-    background-color: #FAF6F0;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-periwinkle-soft);
   }
 
+  /* No body background: it would paint over the fixed .cozy-room layer. */
   body {
     margin: 0;
-    background-color: #FAF6F0;
-    color: #163835;
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--color-ink);
   }
+}
+
+/* Illustrated playroom behind the grown-up screens, like CozyRoomBackground on iOS. */
+.cozy-room {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: #C4D7F9 url('/assets/playroom-full.jpg') center / cover no-repeat;
+}
+
+/* White panel for text that would otherwise sit on the room art (readableSurface on iOS). */
+.readable-surface {
+  background: #fff;
+  border: 1px solid rgb(171 202 255 / 0.35);
+  border-radius: 16px;
+  padding: 10px 14px;
+}
+
+/* Soft pastel wash for screens without the room art. */
+.cozy-wash {
+  background:
+    radial-gradient(ellipse 320px 200px at 0% 0%, rgb(245 204 255 / 0.55), transparent 70%),
+    radial-gradient(ellipse 220px 140px at 100% 0%, rgb(255 179 177 / 0.4), transparent 70%),
+    radial-gradient(ellipse 260px 160px at 100% 100%, rgb(201 253 217 / 0.45), transparent 70%),
+    var(--color-periwinkle-soft);
+  background-attachment: fixed;
 }
 
 @keyframes gentle-bob {

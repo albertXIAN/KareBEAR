@@ -22,8 +22,9 @@ export const BearBadge: React.FC<BearBadgeProps> = ({
   const activeMood = mood ?? store.bearMood;
 
   const bgColor = showsStatus ? activeMood.soft : THEME.cream;
-  const strokeColor = showsStatus ? activeMood.color : '#FFFFFF';
-  const strokeWidth = Math.max(3, Math.round(size * 0.045));
+  // Matches iOS: soft white ring with a lilac halo; mood shows in the fill.
+  const strokeColor = 'rgba(255,255,255,0.95)';
+  const strokeWidth = Math.max(3, Math.round(size * 0.028));
   const imgSrc =
     variant === 'doctor'
       ? '/assets/kare-doctor.png'
@@ -46,9 +47,7 @@ export const BearBadge: React.FC<BearBadgeProps> = ({
         height: size,
         backgroundColor: bgColor,
         border: `${strokeWidth}px solid ${strokeColor}`,
-        boxShadow: showsStatus
-          ? `0 4px 14px ${activeMood.color}28`
-          : '0 2px 8px rgba(0,0,0,0.06)',
+        boxShadow: `0 6px 16px ${THEME.swatchLilac}E6`,
       }}
       role="img"
       aria-label={
@@ -75,7 +74,7 @@ export const BearBadge: React.FC<BearBadgeProps> = ({
         />
         {speaking && (
           <span
-            className="absolute -bottom-1 right-1 inline-flex items-center gap-1 rounded-full bg-[#0E5A54] px-2 py-0.5 text-[10px] font-bold text-white shadow"
+            className="absolute -bottom-1 right-1 inline-flex items-center gap-1 rounded-full bg-periwinkle px-2 py-0.5 text-[10px] font-bold text-ink shadow"
             aria-hidden="true"
           >
             Speaking…
@@ -97,10 +96,10 @@ export const EmmaAvatar: React.FC<{ size?: number }> = ({ size = 36 }) => {
       aria-label="Profile photo"
       className="rounded-full shrink-0"
     >
-      <circle cx="18" cy="18" r="17" fill="#E7B89A" stroke="#EFEAE1" strokeWidth="2" />
+      <circle cx="18" cy="18" r="17" fill="#E7B89A" stroke="#DCE9FF" strokeWidth="2" />
       <circle cx="18" cy="15.8" r="15.5" fill="#6B4226" />
       <ellipse cx="18" cy="20.5" rx="11.5" ry="9.8" fill="#F6D3C2" />
-      <rect x="3" y="27" width="30" height="11" rx="5.5" fill="#0E5A54" />
+      <rect x="3" y="27" width="30" height="11" rx="5.5" fill="#ABCAFF" />
       <circle cx="14.5" cy="18.6" r="1.5" fill="#3E2C24" />
       <circle cx="21.5" cy="18.6" r="1.5" fill="#3E2C24" />
       <rect x="15.5" y="22.5" width="5" height="2" rx="1" fill="#E07A7A" />
@@ -131,7 +130,7 @@ export const NameBearButton: React.FC = () => {
       <button
         type="button"
         onClick={handleOpen}
-        className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-[#0E5A54] border border-[#E8E2D8] shadow-2xs hover:bg-[#E6F4F1] transition cursor-pointer"
+        className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-ink border border-periwinkle shadow-2xs hover:bg-mint-soft transition cursor-pointer"
       >
         <Pencil className="w-3.5 h-3.5" />
         <span>Bear's name: {store.companionName}</span>
@@ -146,22 +145,22 @@ export const NameBearButton: React.FC = () => {
         >
           <form
             onSubmit={handleSave}
-            className="w-full max-w-md rounded-3xl bg-[#FAF6F0] p-6 border border-[#E8E2D8] shadow-xl space-y-4 text-left"
+            className="w-full max-w-md rounded-3xl bg-periwinkle-soft p-6 border border-periwinkle shadow-xl space-y-4 text-left"
           >
             <div className="flex items-center justify-between">
-              <h3 id="name-bear-title" className="text-xl font-extrabold text-[#0E5A54]">
+              <h3 id="name-bear-title" className="text-xl font-extrabold text-ink">
                 Name your bear
               </h3>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="rounded-full p-1.5 text-[#556B68] hover:bg-white cursor-pointer"
+                className="rounded-full p-1.5 text-ink-soft hover:bg-white cursor-pointer"
                 aria-label="Close"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <p className="text-sm font-medium text-[#556B68]">
+            <p className="text-sm font-medium text-ink-soft">
               Pick a name for your recovery buddy. Every story and game will use this name.
             </p>
             <input
@@ -170,7 +169,7 @@ export const NameBearButton: React.FC = () => {
               onChange={(e) => setDraft(e.target.value)}
               placeholder="Kare"
               maxLength={18}
-              className="w-full rounded-2xl bg-white px-4 py-3 text-base font-bold text-[#163835] border border-[#E8E2D8] focus:outline-none focus:ring-2 focus:ring-[#0E5A54]"
+              className="w-full rounded-2xl bg-white px-4 py-3 text-base font-bold text-ink border border-periwinkle focus:outline-none focus:ring-2 focus:ring-ink"
             />
             <div className="flex flex-wrap gap-2">
               {suggestions.map((name) => (
@@ -180,8 +179,8 @@ export const NameBearButton: React.FC = () => {
                   onClick={() => setDraft(name)}
                   className={`rounded-full px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
                     draft === name
-                      ? 'bg-[#0E5A54] text-white'
-                      : 'bg-[#E6F4F1] text-[#0E5A54] hover:bg-[#BCE3DC]'
+                      ? 'bg-periwinkle text-ink'
+                      : 'bg-mint-soft text-ink hover:bg-mint'
                   }`}
                 >
                   {name}
@@ -192,13 +191,13 @@ export const NameBearButton: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="flex-1 rounded-2xl bg-white py-3 text-sm font-bold text-[#0E5A54] border border-[#E8E2D8] cursor-pointer"
+                className="flex-1 rounded-2xl bg-white py-3 text-sm font-bold text-ink border border-periwinkle cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-2xl bg-[#0E5A54] py-3 text-sm font-bold text-white cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-2xl bg-periwinkle py-3 text-sm font-bold text-ink cursor-pointer"
               >
                 <Check className="w-4 h-4" />
                 Save name

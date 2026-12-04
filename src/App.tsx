@@ -33,7 +33,8 @@ const MainAppShell: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF6F0]">
+    <div className="min-h-screen flex flex-col">
+      <div className="cozy-room" aria-hidden="true" />
       <KareHeader
         onOpenHelp={() => setShowHelp(true)}
         onOpenProfile={() => setShowProfile(true)}
@@ -50,13 +51,13 @@ const MainAppShell: React.FC = () => {
       {/* Parent Bottom Navigation Bar */}
       <nav
         aria-label="Parent navigation"
-        className="fixed bottom-0 inset-x-0 bg-[#FAF6F0] border-t border-[#E8E2D8] flex z-30"
+        className="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-periwinkle flex px-2 py-1.5 z-30"
       >
         <button
           type="button"
           onClick={() => setTab('schedule')}
-          className={`flex-1 py-2.5 flex flex-col items-center justify-center gap-1 text-xs font-bold cursor-pointer ${
-            tab === 'schedule' ? 'text-[#0E5A54]' : 'text-[#556B68]'
+          className={`flex-1 mx-1 py-2 rounded-full flex flex-col items-center justify-center gap-1 text-xs font-bold cursor-pointer transition-colors ${
+            tab === 'schedule' ? 'bg-lilac-soft text-ink' : 'text-ink-soft hover:bg-periwinkle-soft'
           }`}
         >
           <Calendar className="w-5 h-5" />
@@ -66,8 +67,8 @@ const MainAppShell: React.FC = () => {
         <button
           type="button"
           onClick={() => setTab('rewards')}
-          className={`flex-1 py-2.5 flex flex-col items-center justify-center gap-1 text-xs font-bold cursor-pointer ${
-            tab === 'rewards' ? 'text-[#0E5A54]' : 'text-[#556B68]'
+          className={`flex-1 mx-1 py-2 rounded-full flex flex-col items-center justify-center gap-1 text-xs font-bold cursor-pointer transition-colors ${
+            tab === 'rewards' ? 'bg-lilac-soft text-ink' : 'text-ink-soft hover:bg-periwinkle-soft'
           }`}
         >
           <Star className="w-5 h-5" />
@@ -77,8 +78,8 @@ const MainAppShell: React.FC = () => {
         <button
           type="button"
           onClick={() => setTab('care')}
-          className={`flex-1 py-2.5 flex flex-col items-center justify-center gap-1 text-xs font-bold cursor-pointer ${
-            tab === 'care' ? 'text-[#0E5A54]' : 'text-[#556B68]'
+          className={`flex-1 mx-1 py-2 rounded-full flex flex-col items-center justify-center gap-1 text-xs font-bold cursor-pointer transition-colors ${
+            tab === 'care' ? 'bg-lilac-soft text-ink' : 'text-ink-soft hover:bg-periwinkle-soft'
           }`}
         >
           <HeartHandshake className="w-5 h-5" />
@@ -94,22 +95,22 @@ const MainAppShell: React.FC = () => {
           aria-modal="true"
           aria-labelledby="puppy-hero-title"
         >
-          <div className="w-full max-w-sm rounded-3xl bg-[#FAF6F0] p-6 border border-[#E8E2D8] shadow-xl text-center space-y-4">
+          <div className="w-full max-w-sm rounded-3xl bg-periwinkle-soft p-6 border border-periwinkle shadow-xl text-center space-y-4">
             <div className="text-5xl">🐶</div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E6F4F1] px-3 py-1 text-xs font-bold text-[#0E5A54]">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-3 py-1 text-xs font-bold text-ink">
               <Sparkles className="w-3.5 h-3.5" />
               <span>17 Stars Reached!</span>
             </div>
-            <h2 id="puppy-hero-title" className="text-2xl font-extrabold text-[#0E5A54]">
+            <h2 id="puppy-hero-title" className="text-2xl font-extrabold text-ink">
               Puppy Hero Unlocked!
             </h2>
-            <p className="text-sm font-medium text-[#556B68]">
+            <p className="text-sm font-medium text-ink-soft">
               {store.childName || 'Your child'} and {store.companionName} unlocked the Puppy Hero badge together!
             </p>
             <button
               type="button"
               onClick={() => store.setShowPuppyCelebration(false)}
-              className="w-full rounded-2xl bg-[#0E5A54] py-3 text-sm font-bold text-white cursor-pointer"
+              className="w-full rounded-2xl bg-periwinkle py-3 text-sm font-bold text-ink cursor-pointer"
             >
               Yay!
             </button>

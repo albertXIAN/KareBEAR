@@ -4,6 +4,7 @@ import {
   Dose,
   DraftInstruction,
   SAMPLE_VISIT_TRANSCRIPT,
+  THEME,
 } from '../utils/careStoreLogic.ts';
 import { BearBadge, EmmaAvatar, NameBearButton } from './BearArt.tsx';
 import {
@@ -36,17 +37,17 @@ export const KareHeader: React.FC<{
   const store = useCareStore();
 
   return (
-    <header className="flex items-center justify-between gap-3 px-4 py-3 border-b border-[#E8E2D8] bg-[#FAF6F0]">
+    <header className="flex items-center justify-between gap-3 px-4 py-3 border-b border-periwinkle bg-periwinkle-soft">
       <div className="flex items-start gap-2.5 min-w-0">
-        <div className="w-8 h-8 rounded-xl bg-[#E6F4F1] flex items-center justify-center text-[#0E5A54] shrink-0 mt-0.5">
+        <div className="w-8 h-8 rounded-xl bg-mint-soft flex items-center justify-center text-ink shrink-0 mt-0.5">
           <Heart className="w-4 h-4 fill-current" />
         </div>
         <div className="min-w-0">
-          <div className="text-lg font-extrabold leading-tight text-[#0E5A54]">
-            Kare<span className="text-[#E06D38]">BEAR</span>
+          <div className="text-lg font-extrabold leading-tight text-ink">
+            Kare<span className="text-coral-ink">BEAR</span>
           </div>
-          <div className="mt-0.5 inline-flex items-center gap-1.5 rounded-full bg-[#E6F4F1] border border-[#BCE3DC] px-2.5 py-0.5 text-[11px] font-semibold text-[#0E5A54] max-w-full truncate">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0E5A54] shrink-0" />
+          <div className="mt-0.5 inline-flex items-center gap-1.5 rounded-full bg-mint-soft border border-periwinkle px-2.5 py-0.5 text-[11px] font-semibold text-ink max-w-full truncate">
+            <span className="w-1.5 h-1.5 rounded-full bg-periwinkle shrink-0" />
             <span className="truncate">{store.childSummary}</span>
           </div>
         </div>
@@ -56,7 +57,7 @@ export const KareHeader: React.FC<{
         <button
           type="button"
           onClick={() => store.setChildModeUnlocked(true)}
-          className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-bold text-[#0E5A54] border border-[#E8E2D8] hover:bg-[#E6F4F1] transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-bold text-ink border border-periwinkle hover:bg-mint-soft transition cursor-pointer"
           aria-label="Open child's view"
         >
           <Users className="w-4 h-4" />
@@ -66,7 +67,7 @@ export const KareHeader: React.FC<{
         <button
           type="button"
           onClick={onOpenHelp}
-          className="w-10 h-10 rounded-full bg-white border border-[#E8E2D8] flex items-center justify-center text-[#0E5A54] hover:bg-[#E6F4F1] transition cursor-pointer"
+          className="w-10 h-10 rounded-full bg-white border border-periwinkle flex items-center justify-center text-ink hover:bg-mint-soft transition cursor-pointer"
           aria-label="Care team help"
           title="Care team help"
         >
@@ -76,7 +77,7 @@ export const KareHeader: React.FC<{
         <button
           type="button"
           onClick={onOpenProfile}
-          className="rounded-full bg-white p-0.5 border border-[#E8E2D8] hover:border-[#0E5A54] transition cursor-pointer"
+          className="rounded-full bg-white p-0.5 border border-periwinkle hover:border-periwinkle-deep transition cursor-pointer"
           aria-label={`${store.childName || 'Child'}'s profile`}
           title="Profile & Setup"
         >
@@ -122,7 +123,7 @@ export const ScheduleView: React.FC<{
   return (
     <div className="max-w-5xl mx-auto px-4 py-5 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
       {/* Companion Status Column */}
-      <div className="md:col-span-5 rounded-3xl bg-white p-6 border border-[#E8E2D8] shadow-2xs flex flex-col items-center text-center space-y-3">
+      <div className="md:col-span-5 rounded-3xl bg-white p-6 border border-periwinkle shadow-2xs flex flex-col items-center text-center space-y-3">
         <BearBadge size={156} showsStatus />
         <h2
           className="text-2xl font-extrabold"
@@ -130,18 +131,18 @@ export const ScheduleView: React.FC<{
         >
           {store.bearMood.title}
         </h2>
-        <p className="text-sm font-medium text-[#556B68]">{store.bearMood.detail}</p>
+        <p className="text-sm font-medium text-ink-soft">{store.bearMood.detail}</p>
         <NameBearButton />
-        <div className="w-full pt-2 border-t border-[#EFEAE1] flex items-center justify-around text-center">
+        <div className="w-full pt-2 border-t border-periwinkle-soft flex items-center justify-around text-center">
           <div>
-            <p className="text-xl font-extrabold text-[#0E5A54]">{store.stars} ⭐</p>
-            <p className="text-xs font-semibold text-[#556B68]">Stars earned</p>
+            <p className="text-xl font-extrabold text-ink">{store.stars} ⭐</p>
+            <p className="text-xs font-semibold text-ink-soft">Stars earned</p>
           </div>
           <div>
-            <p className="text-xl font-extrabold text-[#0E5A54]">
+            <p className="text-xl font-extrabold text-ink">
               {store.cups}/{store.maxCups} 💧
             </p>
-            <p className="text-xs font-semibold text-[#556B68]">Water cups</p>
+            <p className="text-xs font-semibold text-ink-soft">Water cups</p>
           </div>
         </div>
       </div>
@@ -158,10 +159,10 @@ export const ScheduleView: React.FC<{
                 key={idx}
                 className={`rounded-2xl py-2.5 flex flex-col items-center justify-center border ${
                   isToday
-                    ? 'bg-[#0E5A54] text-white border-[#0E5A54]'
+                    ? 'bg-periwinkle text-ink border-periwinkle'
                     : isDone
-                    ? 'bg-[#E6F4F1] text-[#0E5A54] border-[#BCE3DC]'
-                    : 'bg-white text-[#556B68] border-[#E8E2D8]'
+                    ? 'bg-mint-soft text-ink border-periwinkle'
+                    : 'bg-white text-ink-soft border-periwinkle'
                 }`}
               >
                 <span className="text-[11px] font-bold opacity-85">{item.d}</span>
@@ -173,26 +174,26 @@ export const ScheduleView: React.FC<{
 
         {/* Hero Due Card */}
         {store.doses.length === 0 ? (
-          <div className="rounded-3xl bg-white p-5 border border-[#E8E2D8] space-y-3">
-            <h3 className="text-lg font-extrabold text-[#0E5A54]">No care steps yet</h3>
-            <p className="text-sm font-medium text-[#556B68]">
+          <div className="rounded-3xl bg-white p-5 border border-periwinkle space-y-3">
+            <h3 className="text-lg font-extrabold text-ink">No care steps yet</h3>
+            <p className="text-sm font-medium text-ink-soft">
               Write a care step or record a care conversation in the Care &amp; Help tab to build today's schedule.
             </p>
             <button
               type="button"
               onClick={onOpenCareTab}
-              className="inline-flex items-center gap-1.5 rounded-2xl bg-[#0E5A54] px-4 py-2.5 text-xs font-bold text-white cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-2xl bg-periwinkle px-4 py-2.5 text-xs font-bold text-ink cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Add care steps</span>
             </button>
           </div>
         ) : hero ? (
-          <div className="rounded-3xl bg-white p-5 border-2 border-[#E06D38]/45 shadow-2xs space-y-4">
+          <div className="rounded-3xl bg-white p-5 border-2 border-coral shadow-2xs space-y-4">
             <div className="flex items-start justify-between gap-2">
               <div className="space-y-1">
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FDF0E6] px-2.5 py-1 text-xs font-bold text-[#E06D38]">
-                  <span className="w-2 h-2 rounded-full bg-[#E06D38]" />
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-coral-soft px-2.5 py-1 text-xs font-bold text-coral-ink">
+                  <span className="w-2 h-2 rounded-full bg-coral" />
                   <span>
                     {store.snoozed
                       ? 'Snoozed 10 minutes'
@@ -201,8 +202,8 @@ export const ScheduleView: React.FC<{
                       : 'Next care step'}
                   </span>
                 </div>
-                <h3 className="text-xl font-extrabold text-[#0E5A54] pt-1">{hero.name}</h3>
-                <p className="text-sm font-medium text-[#556B68]">
+                <h3 className="text-xl font-extrabold text-ink pt-1">{hero.name}</h3>
+                <p className="text-sm font-medium text-ink-soft">
                   {hero.amount ? `${hero.amount} • ${hero.detail}` : hero.detail}
                 </p>
               </div>
@@ -213,7 +214,7 @@ export const ScheduleView: React.FC<{
               <button
                 type="button"
                 onClick={store.tookMedicine}
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0E5A54] py-3.5 px-4 text-sm font-bold text-white hover:bg-[#0B4742] transition cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-periwinkle py-3.5 px-4 text-sm font-bold text-ink hover:bg-periwinkle-strong transition cursor-pointer"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>Mark as Taken (+2 ⭐)</span>
@@ -221,7 +222,7 @@ export const ScheduleView: React.FC<{
               <button
                 type="button"
                 onClick={store.snoozeDose}
-                className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-white py-3.5 px-4 text-sm font-bold text-[#556B68] border border-[#E8E2D8] hover:bg-[#FAF6F0] transition cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-white py-3.5 px-4 text-sm font-bold text-ink-soft border border-periwinkle hover:bg-periwinkle-soft transition cursor-pointer"
               >
                 <Clock className="w-4 h-4" />
                 <span>{store.snoozed ? 'Snoozed' : 'Snooze 10 mins'}</span>
@@ -229,7 +230,7 @@ export const ScheduleView: React.FC<{
             </div>
           </div>
         ) : (
-          <div className="rounded-3xl bg-[#E6F4F1] p-4 border border-[#BCE3DC] flex items-center justify-center gap-2 text-sm font-bold text-[#0E5A54]">
+          <div className="rounded-3xl bg-mint-soft p-4 border border-periwinkle flex items-center justify-center gap-2 text-sm font-bold text-ink">
             <span>⭐</span>
             <span>Every care step for today is done!</span>
           </div>
@@ -238,12 +239,12 @@ export const ScheduleView: React.FC<{
         {/* Today's Schedule List */}
         {store.doses.length > 0 && (
           <div className="space-y-2.5">
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-extrabold text-[#0E5A54]">Today's Schedule</h3>
+            <div className="readable-surface flex items-center justify-between">
+              <h3 className="text-base font-extrabold text-ink">Today's Schedule</h3>
               <button
                 type="button"
                 onClick={onOpenCareTab}
-                className="text-xs font-bold text-[#0E5A54] hover:underline cursor-pointer"
+                className="text-xs font-bold text-ink hover:underline cursor-pointer"
               >
                 Edit steps
               </button>
@@ -258,17 +259,17 @@ export const ScheduleView: React.FC<{
                     key={dose.id}
                     className={`rounded-2xl bg-white p-3.5 border flex items-center gap-3 ${
                       isDue
-                        ? 'border-2 border-[#E06D38]/45'
-                        : 'border-[#E8E2D8]'
+                        ? 'border-2 border-coral'
+                        : 'border-periwinkle'
                     }`}
                   >
                     <div
                       className={`w-11 h-11 rounded-xl flex items-center justify-center text-lg shrink-0 ${
                         isDone
-                          ? 'bg-[#E6F4F1] text-[#0E5A54] font-bold'
+                          ? 'bg-mint-soft text-ink font-bold'
                           : isDue
-                          ? 'bg-[#FDF0E6]'
-                          : 'bg-[#FAF6F0]'
+                          ? 'bg-coral-soft'
+                          : 'bg-periwinkle-soft'
                       }`}
                     >
                       {isDone ? '✓' : getDoseEmoji(dose)}
@@ -277,12 +278,12 @@ export const ScheduleView: React.FC<{
                     <div className="flex-1 min-w-0">
                       <p
                         className={`text-sm font-bold ${
-                          isDone ? 'line-through text-[#556B68]' : 'text-[#0E5A54]'
+                          isDone ? 'line-through text-ink-soft' : 'text-ink'
                         }`}
                       >
                         {dose.name}
                       </p>
-                      <p className="text-xs font-medium text-[#556B68] truncate">
+                      <p className="text-xs font-medium text-ink-soft truncate">
                         {[dose.amount, dose.detail, dose.time]
                           .filter(Boolean)
                           .join(' • ')}
@@ -295,14 +296,14 @@ export const ScheduleView: React.FC<{
                         onClick={() => store.completeCareStep(dose.id)}
                         className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold cursor-pointer ${
                           isDue
-                            ? 'bg-[#FDF0E6] text-[#E06D38] hover:bg-[#F4D2BA]'
-                            : 'bg-[#E6F4F1] text-[#0E5A54] hover:bg-[#BCE3DC]'
+                            ? 'bg-coral-soft text-coral-ink hover:bg-coral'
+                            : 'bg-mint-soft text-ink hover:bg-mint'
                         }`}
                       >
                         {store.trailingLabelForDose(dose)}
                       </button>
                     ) : (
-                      <span className="shrink-0 rounded-full bg-[#E6F4F1] px-3 py-1 text-xs font-bold text-[#0E5A54]">
+                      <span className="shrink-0 rounded-full bg-mint-soft px-3 py-1 text-xs font-bold text-ink">
                         Done
                       </span>
                     )}
@@ -330,39 +331,39 @@ export const RewardsBearView: React.FC<{
       emoji: '🐧',
       name: 'Helper',
       unlocked: true,
-      fill: '#E6F4F1',
-      border: '#BCE3DC',
+      fill: THEME.tealSoft,
+      border: THEME.swatchMint,
     },
     {
       id: 'story',
       emoji: '🦁',
       name: 'Story',
       unlocked: store.storyFinished || store.stars >= 10,
-      fill: '#FDF0E6',
-      border: '#F4D2BA',
+      fill: THEME.terraSoft,
+      border: THEME.swatchCoral,
     },
     {
       id: 'steady',
       emoji: '💧',
       name: 'Sip Hero',
       unlocked: store.cups >= 5,
-      fill: '#FAF0F3',
-      border: '#F4D0DC',
+      fill: THEME.pinkSoft,
+      border: THEME.swatchLilac,
     },
     {
       id: 'puppy',
       emoji: '🐶',
       name: 'Puppy',
       unlocked: store.puppyUnlocked || store.stars >= store.puppyGoal,
-      fill: '#E6F4F1',
-      border: '#BCE3DC',
+      fill: THEME.tealSoft,
+      border: THEME.swatchMint,
     },
   ];
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-5 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
       {/* Left Bear Column */}
-      <div className="md:col-span-5 rounded-3xl bg-white p-6 border border-[#E8E2D8] shadow-2xs flex flex-col items-center text-center space-y-3">
+      <div className="md:col-span-5 rounded-3xl bg-white p-6 border border-periwinkle shadow-2xs flex flex-col items-center text-center space-y-3">
         <BearBadge size={156} showsStatus />
         <h2
           className="text-2xl font-extrabold"
@@ -370,35 +371,35 @@ export const RewardsBearView: React.FC<{
         >
           {store.bearMood.title}
         </h2>
-        <p className="text-sm font-medium text-[#556B68]">{store.bearMood.detail}</p>
+        <p className="text-sm font-medium text-ink-soft">{store.bearMood.detail}</p>
         <NameBearButton />
       </div>
 
       {/* Right Rewards & Care Actions Column */}
       <div className="md:col-span-7 space-y-4">
         {/* Stars Progress Card */}
-        <div className="rounded-3xl bg-white p-5 border border-[#E8E2D8] shadow-2xs space-y-3">
+        <div className="rounded-3xl bg-white p-5 border border-periwinkle shadow-2xs space-y-3">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FDF0E6] px-3 py-1 text-xs font-extrabold text-[#E06D38]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-coral-soft px-3 py-1 text-xs font-extrabold text-coral-ink">
               ⭐ {store.stars} stars
             </span>
-            <span className="text-xs font-bold text-[#0E5A54]">
+            <span className="text-xs font-bold text-ink">
               {remainingForPuppy === 0
                 ? '🐶 Puppy Hero unlocked!'
                 : `${remainingForPuppy} more for Puppy Hero`}
             </span>
           </div>
-          <div className="w-full h-3 rounded-full bg-[#EFEAE1] overflow-hidden">
+          <div className="w-full h-3 rounded-full bg-periwinkle-soft overflow-hidden">
             <div
-              className="h-full rounded-full bg-[#E06D38] transition-all duration-300"
+              className="h-full rounded-full bg-coral transition-all duration-300"
               style={{ width: `${Math.round(progressRatio * 100)}%` }}
             />
           </div>
         </div>
 
         {/* Care Actions */}
-        <div className="rounded-3xl bg-white p-5 border border-[#E8E2D8] shadow-2xs space-y-3">
-          <h3 className="text-base font-extrabold text-[#0E5A54]">
+        <div className="rounded-3xl bg-white p-5 border border-periwinkle shadow-2xs space-y-3">
+          <h3 className="text-base font-extrabold text-ink">
             Care for {store.companionName}
           </h3>
           <div className="space-y-2">
@@ -406,19 +407,19 @@ export const RewardsBearView: React.FC<{
               type="button"
               disabled={!store.heroDose}
               onClick={store.tookMedicine}
-              className="w-full rounded-2xl p-3.5 bg-[#E6F4F1] border border-[#BCE3DC] flex items-center justify-between text-left disabled:opacity-50 cursor-pointer"
+              className="w-full rounded-2xl p-3.5 bg-mint-soft border border-periwinkle flex items-center justify-between text-left disabled:opacity-50 cursor-pointer"
             >
               <div>
-                <p className="text-sm font-bold text-[#0E5A54]">
+                <p className="text-sm font-bold text-ink">
                   💊 Give {store.companionName} medicine
                 </p>
-                <p className="text-xs font-medium text-[#556B68]">
+                <p className="text-xs font-medium text-ink-soft">
                   {store.heroDose
                     ? [store.heroDose.name, store.heroDose.amount].filter(Boolean).join(' • ')
                     : 'Every scheduled dose is done'}
                 </p>
               </div>
-              <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-[#0E5A54]">
+              <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-ink">
                 {store.heroDose ? '+2 ⭐' : 'Done'}
               </span>
             </button>
@@ -427,15 +428,15 @@ export const RewardsBearView: React.FC<{
               type="button"
               disabled={store.coldTreats >= store.maxColdTreats}
               onClick={store.giveColdTreat}
-              className="w-full rounded-2xl p-3.5 bg-[#FAF0F3] border border-[#F4D0DC] flex items-center justify-between text-left disabled:opacity-50 cursor-pointer"
+              className="w-full rounded-2xl p-3.5 bg-lilac-soft border border-lilac flex items-center justify-between text-left disabled:opacity-50 cursor-pointer"
             >
               <div>
-                <p className="text-sm font-bold text-[#0E5A54]">🍧 Offer a cold popsicle</p>
-                <p className="text-xs font-medium text-[#556B68]">
+                <p className="text-sm font-bold text-ink">🍧 Offer a cold popsicle</p>
+                <p className="text-xs font-medium text-ink-soft">
                   {store.coldTreats}/{store.maxColdTreats} soothing treats today
                 </p>
               </div>
-              <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-[#0E5A54]">
+              <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-ink">
                 {store.coldTreats < store.maxColdTreats ? '+1 ⭐' : 'Done'}
               </span>
             </button>
@@ -444,15 +445,15 @@ export const RewardsBearView: React.FC<{
               type="button"
               disabled={store.cups >= store.maxCups}
               onClick={store.drinkCup}
-              className="w-full rounded-2xl p-3.5 bg-[#E6F4F1] border border-[#BCE3DC] flex items-center justify-between text-left disabled:opacity-50 cursor-pointer"
+              className="w-full rounded-2xl p-3.5 bg-mint-soft border border-periwinkle flex items-center justify-between text-left disabled:opacity-50 cursor-pointer"
             >
               <div>
-                <p className="text-sm font-bold text-[#0E5A54]">💧 Offer a cold sip</p>
-                <p className="text-xs font-medium text-[#556B68]">
+                <p className="text-sm font-bold text-ink">💧 Offer a cold sip</p>
+                <p className="text-xs font-medium text-ink-soft">
                   {store.cups}/{store.maxCups} cups today
                 </p>
               </div>
-              <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-[#0E5A54]">
+              <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-ink">
                 {store.cups < store.maxCups ? '+1 ⭐' : 'Full'}
               </span>
             </button>
@@ -461,17 +462,17 @@ export const RewardsBearView: React.FC<{
               type="button"
               disabled={store.restHelps >= store.maxRest}
               onClick={store.helpRest}
-              className="w-full rounded-2xl p-3.5 bg-[#FDF0E6] border border-[#F4D2BA] flex items-center justify-between text-left disabled:opacity-50 cursor-pointer"
+              className="w-full rounded-2xl p-3.5 bg-coral-soft border border-coral flex items-center justify-between text-left disabled:opacity-50 cursor-pointer"
             >
               <div>
-                <p className="text-sm font-bold text-[#0E5A54]">
+                <p className="text-sm font-bold text-ink">
                   🌙 Help {store.companionName} rest
                 </p>
-                <p className="text-xs font-medium text-[#556B68]">
+                <p className="text-xs font-medium text-ink-soft">
                   {store.restHelps}/{store.maxRest} quiet rests today
                 </p>
               </div>
-              <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-[#E06D38]">
+              <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-coral-ink">
                 {store.restHelps < store.maxRest ? '+1 ⭐' : 'Rested'}
               </span>
             </button>
@@ -480,17 +481,17 @@ export const RewardsBearView: React.FC<{
               <button
                 type="button"
                 onClick={store.missCareStep}
-                className="w-full rounded-2xl p-3 bg-white border border-[#E8E2D8] flex items-center justify-between text-left hover:bg-[#FAF6F0] cursor-pointer"
+                className="w-full rounded-2xl p-3 bg-white border border-periwinkle flex items-center justify-between text-left hover:bg-periwinkle-soft cursor-pointer"
               >
                 <div>
-                  <p className="text-xs font-bold text-[#556B68]">
+                  <p className="text-xs font-bold text-ink-soft">
                     ⚠️ Simulate missed care step (Parent preview)
                   </p>
-                  <p className="text-[11px] font-medium text-[#7E908D]">
+                  <p className="text-[11px] font-medium text-ink-soft">
                     Shows how {store.companionName} looks when a care step is missed
                   </p>
                 </div>
-                <span className="rounded-full bg-[#FDF0E6] px-2.5 py-0.5 text-[11px] font-bold text-[#E06D38]">
+                <span className="rounded-full bg-coral-soft px-2.5 py-0.5 text-[11px] font-bold text-coral-ink">
                   -2 ⭐
                 </span>
               </button>
@@ -499,10 +500,10 @@ export const RewardsBearView: React.FC<{
         </div>
 
         {/* 8-Cup Hydration Tracker */}
-        <div className="rounded-3xl bg-white p-5 border border-[#E8E2D8] shadow-2xs space-y-3">
+        <div className="rounded-3xl bg-white p-5 border border-periwinkle shadow-2xs space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-extrabold text-[#0E5A54]">Hydration</h3>
-            <span className="text-xs font-bold text-[#0E5A54]">
+            <h3 className="text-base font-extrabold text-ink">Hydration</h3>
+            <span className="text-xs font-bold text-ink">
               {store.cups}/{store.maxCups} cups
             </span>
           </div>
@@ -518,8 +519,8 @@ export const RewardsBearView: React.FC<{
                   aria-label={`Cup ${cupNumber} of ${store.maxCups}`}
                   className={`h-11 rounded-xl border flex items-center justify-center transition cursor-pointer ${
                     filled
-                      ? 'bg-[#0E5A54] border-[#0E5A54] text-white'
-                      : 'bg-[#E6F4F1] border-[#BCE3DC] text-[#0E5A54]'
+                      ? 'bg-periwinkle border-periwinkle text-ink'
+                      : 'bg-mint-soft border-periwinkle text-ink'
                   }`}
                 >
                   <Droplets className="w-4 h-4" />
@@ -531,7 +532,7 @@ export const RewardsBearView: React.FC<{
 
         {/* Badges Grid */}
         <div className="space-y-2">
-          <h3 className="text-base font-extrabold text-[#0E5A54]">Badges</h3>
+          <h3 className="readable-surface text-base font-extrabold text-ink">Badges</h3>
           <div className="grid grid-cols-4 gap-2.5">
             {badges.map((b) => (
               <div
@@ -539,12 +540,12 @@ export const RewardsBearView: React.FC<{
                 className="rounded-2xl p-3 text-center border flex flex-col items-center justify-center gap-1"
                 style={{
                   backgroundColor: b.unlocked ? b.fill : '#FFFFFF',
-                  borderColor: b.unlocked ? b.border : '#E8E2D8',
+                  borderColor: b.unlocked ? b.border : THEME.border,
                   opacity: b.unlocked ? 1 : 0.5,
                 }}
               >
                 <span className="text-2xl">{b.emoji}</span>
-                <span className="text-xs font-bold text-[#163835]">{b.name}</span>
+                <span className="text-xs font-bold text-ink">{b.name}</span>
               </div>
             ))}
           </div>
@@ -553,6 +554,22 @@ export const RewardsBearView: React.FC<{
     </div>
   );
 };
+
+/** Same wording as TranscriptGroundingNote on iOS (ParentCare.swift). */
+const TranscriptGroundingNote: React.FC<{ compact?: boolean }> = ({ compact = false }) => (
+  <div
+    role="note"
+    className={`flex items-start gap-3 rounded-3xl border border-coral bg-coral-soft shadow-[0_4px_12px_rgb(43_51_64_/_0.08)] ${compact ? 'p-3' : 'p-4'}`}
+  >
+    <AlertTriangle aria-hidden="true" className={`shrink-0 text-coral-ink ${compact ? 'w-4 h-4 mt-0.5' : 'w-5 h-5'}`} />
+    <div className="space-y-1">
+      <p className={`font-extrabold text-coral-ink ${compact ? 'text-sm' : 'text-[15px]'}`}>Follow a doctor's advice</p>
+      <p className={`font-medium text-ink ${compact ? 'text-[13px]' : 'text-sm'}`}>
+        Every post-op care step comes from the conversation transcript or the words a grown-up types. KareBEAR does not add its own care instructions. Please only follow advice provided by a doctor.
+      </p>
+    </div>
+  </div>
+);
 
 export const ParentCareView: React.FC = () => {
   const store = useCareStore();
@@ -689,22 +706,24 @@ export const ParentCareView: React.FC = () => {
     <div className="max-w-3xl mx-auto px-4 py-5 space-y-5">
       {subScreen === 'home' && (
         <>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="readable-surface flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 className="text-2xl font-extrabold text-[#0E5A54]">Care &amp; Help</h2>
-              <p className="text-sm font-medium text-[#556B68]">
+              <h2 className="text-2xl font-extrabold text-ink">Care &amp; Help</h2>
+              <p className="text-sm font-medium text-ink">
                 Write care steps or extract them from a recorded care visit. You review and approve every step before {store.childName || 'your child'} sees it.
               </p>
             </div>
           </div>
 
+          <TranscriptGroundingNote />
+
           {statusMessage && (
-            <div className="rounded-2xl bg-[#E6F4F1] border border-[#BCE3DC] p-3.5 text-xs font-bold text-[#0E5A54] flex items-center justify-between">
+            <div className="rounded-2xl bg-mint-soft border border-periwinkle p-3.5 text-xs font-bold text-ink flex items-center justify-between">
               <span>{statusMessage}</span>
               <button
                 type="button"
                 onClick={() => setStatusMessage('')}
-                className="text-[#0E5A54] cursor-pointer"
+                className="text-ink cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -716,13 +735,13 @@ export const ParentCareView: React.FC = () => {
             <button
               type="button"
               onClick={() => setSubScreen('write')}
-              className="rounded-3xl bg-white p-5 border-2 border-[#0E5A54]/30 hover:border-[#0E5A54] text-left space-y-2 transition cursor-pointer"
+              className="rounded-3xl bg-white p-5 border-2 border-periwinkle hover:border-periwinkle-deep text-left space-y-2 transition cursor-pointer"
             >
-              <div className="w-10 h-10 rounded-2xl bg-[#E6F4F1] text-[#0E5A54] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-2xl bg-mint-soft text-ink flex items-center justify-center">
                 <Plus className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-extrabold text-[#0E5A54]">Write a care step</h3>
-              <p className="text-xs font-medium text-[#556B68]">
+              <h3 className="text-base font-extrabold text-ink">Write a care step</h3>
+              <p className="text-xs font-medium text-ink-soft">
                 Type a medicine dose, clock time, or home care step in your own words.
               </p>
             </button>
@@ -730,28 +749,28 @@ export const ParentCareView: React.FC = () => {
             <button
               type="button"
               onClick={() => setSubScreen('record')}
-              className="rounded-3xl bg-white p-5 border-2 border-[#E06D38]/40 hover:border-[#E06D38] text-left space-y-2 transition cursor-pointer"
+              className="rounded-3xl bg-white p-5 border-2 border-coral hover:border-coral text-left space-y-2 transition cursor-pointer"
             >
-              <div className="w-10 h-10 rounded-2xl bg-[#FDF0E6] text-[#E06D38] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-2xl bg-coral-soft text-coral-ink flex items-center justify-center">
                 <Mic className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-extrabold text-[#0E5A54]">
+              <h3 className="text-base font-extrabold text-ink">
                 Record a conversation
               </h3>
-              <p className="text-xs font-medium text-[#556B68]">
+              <p className="text-xs font-medium text-ink-soft">
                 Turn spoken discharge notes into draft care steps that you edit and approve.
               </p>
             </button>
           </div>
 
           {/* Care Stage & Demo Switcher */}
-          <div className="rounded-3xl bg-white p-5 border border-[#E8E2D8] space-y-4">
+          <div className="rounded-3xl bg-white p-5 border border-periwinkle space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#0E5A54]">
+                <h3 className="text-sm font-extrabold uppercase tracking-wider text-ink">
                   Journey &amp; Demo Examples
                 </h3>
-                <p className="text-xs font-medium text-[#556B68]">
+                <p className="text-xs font-medium text-ink-soft">
                   Switch between Tonsillectomy recovery and the Non-Waterproof Cast demonstration, or toggle the Pre-Op preparation game.
                 </p>
               </div>
@@ -761,8 +780,8 @@ export const ParentCareView: React.FC = () => {
                   onClick={() => store.loadSampleSteps('tonsillectomy')}
                   className={`rounded-full px-3 py-1.5 text-xs font-bold border transition cursor-pointer ${
                     store.recoveryFocus.toLowerCase().includes('tonsil')
-                      ? 'bg-[#0E5A54] text-white border-[#0E5A54]'
-                      : 'bg-[#FAF6F0] text-[#0E5A54] border-[#E8E2D8]'
+                      ? 'bg-periwinkle text-ink border-periwinkle'
+                      : 'bg-periwinkle-soft text-ink border-periwinkle'
                   }`}
                 >
                   Tonsillectomy steps
@@ -772,8 +791,8 @@ export const ParentCareView: React.FC = () => {
                   onClick={() => store.loadSampleSteps('cast')}
                   className={`rounded-full px-3 py-1.5 text-xs font-bold border transition cursor-pointer ${
                     store.recoveryFocus.toLowerCase().includes('cast')
-                      ? 'bg-[#0E5A54] text-white border-[#0E5A54]'
-                      : 'bg-[#FAF6F0] text-[#0E5A54] border-[#E8E2D8]'
+                      ? 'bg-periwinkle text-ink border-periwinkle'
+                      : 'bg-periwinkle-soft text-ink border-periwinkle'
                   }`}
                 >
                   Cast care demo (non-waterproof)
@@ -781,12 +800,12 @@ export const ParentCareView: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-3 border-t border-[#EFEAE1]">
+            <div className="flex items-center justify-between pt-3 border-t border-periwinkle-soft">
               <div>
-                <p className="text-sm font-bold text-[#163835]">
+                <p className="text-sm font-bold text-ink">
                   “Preparing for my operation” pre-op tour
                 </p>
-                <p className="text-xs font-medium text-[#556B68]">
+                <p className="text-xs font-medium text-ink-soft">
                   Shows the 11-page hospital preparation tour on the Child Play tab
                 </p>
               </div>
@@ -795,8 +814,8 @@ export const ParentCareView: React.FC = () => {
                 onClick={() => store.setPrepGameEnabled(!store.prepGameEnabled)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition cursor-pointer ${
                   store.prepGameEnabled
-                    ? 'bg-[#0E5A54] text-white'
-                    : 'bg-[#EFEAE1] text-[#556B68]'
+                    ? 'bg-periwinkle text-ink'
+                    : 'bg-periwinkle-soft text-ink-soft'
                 }`}
               >
                 {store.prepGameEnabled ? 'Shown on Play tab' : 'Hidden'}
@@ -805,18 +824,18 @@ export const ParentCareView: React.FC = () => {
           </div>
 
           {/* Saved Care Steps List */}
-          <div className="rounded-3xl bg-white p-5 border border-[#E8E2D8] space-y-3">
+          <div className="rounded-3xl bg-white p-5 border border-periwinkle space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-extrabold text-[#0E5A54]">
+              <h3 className="text-base font-extrabold text-ink">
                 Saved Care Steps ({store.parentInstructions.length})
               </h3>
-              <span className="text-xs font-semibold text-[#556B68]">
+              <span className="text-xs font-semibold text-ink-soft">
                 Used in Schedule, Story &amp; Remember Game
               </span>
             </div>
 
             {store.parentInstructions.length === 0 ? (
-              <p className="text-sm font-medium text-[#556B68] py-3">
+              <p className="text-sm font-medium text-ink-soft py-3">
                 No care steps saved yet. Use “Write a care step” or “Record a conversation” above.
               </p>
             ) : (
@@ -824,7 +843,7 @@ export const ParentCareView: React.FC = () => {
                 {store.parentInstructions.map((item) => (
                   <div
                     key={item.id}
-                    className="rounded-2xl bg-[#FAF6F0] p-4 border border-[#E8E2D8] space-y-2"
+                    className="rounded-2xl bg-periwinkle-soft p-4 border border-periwinkle space-y-2"
                   >
                     {editingId === item.id ? (
                       <div className="space-y-2.5">
@@ -832,21 +851,21 @@ export const ParentCareView: React.FC = () => {
                           type="text"
                           value={editTitle}
                           onChange={(e) => setEditTitle(e.target.value)}
-                          className="w-full rounded-xl bg-white px-3 py-2 text-sm font-bold border border-[#E8E2D8]"
+                          className="w-full rounded-xl bg-white px-3 py-2 text-sm font-bold border border-periwinkle"
                           placeholder="Step title"
                         />
                         <textarea
                           value={editDetail}
                           onChange={(e) => setEditDetail(e.target.value)}
                           rows={2}
-                          className="w-full rounded-xl bg-white px-3 py-2 text-xs font-medium border border-[#E8E2D8]"
+                          className="w-full rounded-xl bg-white px-3 py-2 text-xs font-medium border border-periwinkle"
                           placeholder="Step instruction"
                         />
                         <div className="flex gap-2">
                           <button
                             type="button"
                             onClick={() => handleSaveEdit(item.id)}
-                            className="inline-flex items-center gap-1 rounded-xl bg-[#0E5A54] px-3 py-1.5 text-xs font-bold text-white cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded-xl bg-periwinkle px-3 py-1.5 text-xs font-bold text-ink cursor-pointer"
                           >
                             <Check className="w-3.5 h-3.5" />
                             Save
@@ -854,7 +873,7 @@ export const ParentCareView: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setEditingId(null)}
-                            className="rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-[#556B68] border border-[#E8E2D8] cursor-pointer"
+                            className="rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-ink-soft border border-periwinkle cursor-pointer"
                           >
                             Cancel
                           </button>
@@ -864,18 +883,18 @@ export const ParentCareView: React.FC = () => {
                       <div className="flex items-start justify-between gap-3">
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
-                            <p className="text-sm font-extrabold text-[#0E5A54]">{item.title}</p>
-                            <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-[#556B68] border border-[#E8E2D8]">
+                            <p className="text-sm font-extrabold text-ink">{item.title}</p>
+                            <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-ink-soft border border-periwinkle">
                               {item.fromRecording ? 'From recording' : 'Written by grown-up'}
                             </span>
                           </div>
-                          <p className="text-xs font-medium text-[#163835]">{item.detail}</p>
+                          <p className="text-xs font-medium text-ink">{item.detail}</p>
                         </div>
                         <div className="flex items-center gap-1.5 shrink-0">
                           <button
                             type="button"
                             onClick={() => handleStartEdit(item.id, item.title, item.detail)}
-                            className="p-2 rounded-xl bg-white text-[#0E5A54] border border-[#E8E2D8] hover:bg-[#E6F4F1] cursor-pointer"
+                            className="p-2 rounded-xl bg-white text-ink border border-periwinkle hover:bg-mint-soft cursor-pointer"
                             aria-label={`Edit ${item.title}`}
                           >
                             <Pencil className="w-3.5 h-3.5" />
@@ -883,7 +902,7 @@ export const ParentCareView: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => store.removeParentInstruction(item.id)}
-                            className="p-2 rounded-xl bg-white text-[#E06D38] border border-[#E8E2D8] hover:bg-[#FDF0E6] cursor-pointer"
+                            className="p-2 rounded-xl bg-white text-coral-ink border border-periwinkle hover:bg-coral-soft cursor-pointer"
                             aria-label={`Delete ${item.title}`}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -902,36 +921,37 @@ export const ParentCareView: React.FC = () => {
       {subScreen === 'write' && (
         <form
           onSubmit={handleSaveManual}
-          className="rounded-3xl bg-white p-6 border border-[#E8E2D8] space-y-4"
+          className="rounded-3xl bg-white p-6 border border-periwinkle space-y-4"
         >
           <div className="flex items-center justify-between">
-            <h3 className="text-xl font-extrabold text-[#0E5A54]">Write a care step</h3>
+            <h3 className="text-xl font-extrabold text-ink">Write a care step</h3>
             <button
               type="button"
               onClick={() => setSubScreen('home')}
-              className="text-xs font-bold text-[#0E5A54] cursor-pointer"
+              className="text-xs font-bold text-ink cursor-pointer"
             >
               Cancel
             </button>
           </div>
-          <p className="text-xs font-medium text-[#556B68]">
+          <TranscriptGroundingNote compact />
+          <p className="text-xs font-medium text-ink-soft">
             Include an amount (like <code className="font-bold">5 mL</code>) or clock time (like{' '}
             <code className="font-bold">8:00 AM</code>) to automatically place it on today's schedule.
           </p>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-bold text-[#0E5A54]">Short title</label>
+            <label className="block text-xs font-bold text-ink">Short title</label>
             <input
               type="text"
               value={manualTitle}
               onChange={(e) => setManualTitle(e.target.value)}
               placeholder="e.g., Morning pain medicine"
-              className="w-full rounded-2xl bg-[#FAF6F0] px-4 py-3 text-sm font-bold border border-[#E8E2D8] focus:outline-none focus:ring-2 focus:ring-[#0E5A54]"
+              className="w-full rounded-2xl bg-periwinkle-soft px-4 py-3 text-sm font-bold border border-periwinkle focus:outline-none focus:ring-2 focus:ring-ink"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-bold text-[#0E5A54]">
+            <label className="block text-xs font-bold text-ink">
               Instruction for you and {store.childName || 'your child'}
             </label>
             <textarea
@@ -939,7 +959,7 @@ export const ParentCareView: React.FC = () => {
               onChange={(e) => setManualDetail(e.target.value)}
               rows={3}
               placeholder="e.g., Give 5 mL liquid medicine at 9:00 AM with a cool sip of water."
-              className="w-full rounded-2xl bg-[#FAF6F0] px-4 py-3 text-sm font-medium border border-[#E8E2D8] focus:outline-none focus:ring-2 focus:ring-[#0E5A54]"
+              className="w-full rounded-2xl bg-periwinkle-soft px-4 py-3 text-sm font-medium border border-periwinkle focus:outline-none focus:ring-2 focus:ring-ink"
             />
           </div>
 
@@ -950,7 +970,7 @@ export const ParentCareView: React.FC = () => {
                 setManualTitle('Afternoon cold sips');
                 setManualDetail('Drink 3 small cold sips of water at 3:00 PM.');
               }}
-              className="rounded-full bg-[#E6F4F1] px-3 py-1 text-xs font-bold text-[#0E5A54] cursor-pointer"
+              className="rounded-full bg-mint-soft px-3 py-1 text-xs font-bold text-ink cursor-pointer"
             >
               + Example: Cold sips
             </button>
@@ -960,7 +980,7 @@ export const ParentCareView: React.FC = () => {
                 setManualTitle('Evening medicine');
                 setManualDetail('Give 5 mL medicine at 7:30 PM with a grown-up.');
               }}
-              className="rounded-full bg-[#E6F4F1] px-3 py-1 text-xs font-bold text-[#0E5A54] cursor-pointer"
+              className="rounded-full bg-mint-soft px-3 py-1 text-xs font-bold text-ink cursor-pointer"
             >
               + Example: Evening 5 mL dose
             </button>
@@ -969,7 +989,7 @@ export const ParentCareView: React.FC = () => {
           <button
             type="submit"
             disabled={!manualTitle.trim() && !manualDetail.trim()}
-            className="w-full rounded-2xl bg-[#0E5A54] py-3.5 text-sm font-bold text-white disabled:opacity-40 cursor-pointer"
+            className="w-full rounded-2xl bg-periwinkle py-3.5 text-sm font-bold text-ink disabled:opacity-40 cursor-pointer"
           >
             Save care step
           </button>
@@ -977,18 +997,19 @@ export const ParentCareView: React.FC = () => {
       )}
 
       {subScreen === 'record' && (
-        <div className="rounded-3xl bg-white p-6 border border-[#E8E2D8] space-y-4">
+        <div className="rounded-3xl bg-white p-6 border border-periwinkle space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-xl font-extrabold text-[#0E5A54]">Record a care conversation</h3>
+            <h3 className="text-xl font-extrabold text-ink">Record a care conversation</h3>
             <button
               type="button"
               onClick={() => setSubScreen('home')}
-              className="text-xs font-bold text-[#0E5A54] cursor-pointer"
+              className="text-xs font-bold text-ink cursor-pointer"
             >
               Cancel
             </button>
           </div>
-          <p className="text-xs font-medium text-[#556B68]">
+          <TranscriptGroundingNote compact />
+          <p className="text-xs font-medium text-ink-soft">
             Record spoken discharge instructions or edit the transcript below. Next, you will review and approve each extracted step before saving.
           </p>
 
@@ -998,8 +1019,8 @@ export const ParentCareView: React.FC = () => {
               onClick={handleToggleMic}
               className={`inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-bold transition cursor-pointer ${
                 isRecording
-                  ? 'bg-[#E06D38] text-white'
-                  : 'bg-[#E6F4F1] text-[#0E5A54] hover:bg-[#BCE3DC]'
+                  ? 'bg-coral text-ink'
+                  : 'bg-mint-soft text-ink hover:bg-mint'
               }`}
             >
               {isRecording ? <Square className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5" />}
@@ -1008,7 +1029,7 @@ export const ParentCareView: React.FC = () => {
             <button
               type="button"
               onClick={() => setTranscript(SAMPLE_VISIT_TRANSCRIPT)}
-              className="rounded-2xl bg-[#FAF6F0] px-3.5 py-2.5 text-xs font-bold text-[#0E5A54] border border-[#E8E2D8] cursor-pointer"
+              className="rounded-2xl bg-periwinkle-soft px-3.5 py-2.5 text-xs font-bold text-ink border border-periwinkle cursor-pointer"
             >
               Load sample clinic transcript
             </button>
@@ -1018,7 +1039,7 @@ export const ParentCareView: React.FC = () => {
             value={transcript}
             onChange={(e) => setTranscript(e.target.value)}
             rows={5}
-            className="w-full rounded-2xl bg-[#FAF6F0] p-4 text-sm font-medium text-[#163835] border border-[#E8E2D8] focus:outline-none focus:ring-2 focus:ring-[#0E5A54]"
+            className="w-full rounded-2xl bg-periwinkle-soft p-4 text-sm font-medium text-ink border border-periwinkle focus:outline-none focus:ring-2 focus:ring-ink"
             placeholder="Spoken care instructions appear here..."
           />
 
@@ -1026,7 +1047,7 @@ export const ParentCareView: React.FC = () => {
             type="button"
             disabled={isExtracting || !transcript.trim()}
             onClick={handleExtractSteps}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0E5A54] py-3.5 text-sm font-bold text-white disabled:opacity-40 cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-periwinkle py-3.5 text-sm font-bold text-ink disabled:opacity-40 cursor-pointer"
           >
             <Sparkles className="w-4 h-4" />
             <span>
@@ -1037,27 +1058,27 @@ export const ParentCareView: React.FC = () => {
       )}
 
       {subScreen === 'review' && (
-        <div className="rounded-3xl bg-white p-6 border border-[#E8E2D8] space-y-4">
+        <div className="rounded-3xl bg-white p-6 border border-periwinkle space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-xl font-extrabold text-[#0E5A54]">
+              <h3 className="text-xl font-extrabold text-ink">
                 Review &amp; approve care steps
               </h3>
-              <p className="text-xs font-medium text-[#556B68]">
+              <p className="text-xs font-medium text-ink-soft">
                 Check each step against your paper discharge sheet. Approve the steps you want to show {store.childName || 'your child'}.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setSubScreen('record')}
-              className="text-xs font-bold text-[#0E5A54] cursor-pointer"
+              className="text-xs font-bold text-ink cursor-pointer"
             >
               Back
             </button>
           </div>
 
           {extractSource && (
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E6F4F1] px-3 py-1 text-[11px] font-bold text-[#0E5A54]">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-3 py-1 text-[11px] font-bold text-ink">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>
                 {extractSource === 'gemini'
@@ -1073,12 +1094,12 @@ export const ParentCareView: React.FC = () => {
                 key={draft.id}
                 className={`rounded-2xl p-4 border-2 space-y-2.5 transition ${
                   draft.approved
-                    ? 'bg-[#E6F4F1]/60 border-[#0E5A54]'
-                    : 'bg-[#FAF6F0] border-[#E8E2D8]'
+                    ? 'bg-mint-soft/60 border-periwinkle'
+                    : 'bg-periwinkle-soft border-periwinkle'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#556B68]">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-ink-soft">
                     Step {idx + 1}
                   </span>
                   <div className="flex items-center gap-2">
@@ -1093,8 +1114,8 @@ export const ParentCareView: React.FC = () => {
                       }
                       className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold transition cursor-pointer ${
                         draft.approved
-                          ? 'bg-[#0E5A54] text-white'
-                          : 'bg-white text-[#0E5A54] border border-[#0E5A54]'
+                          ? 'bg-periwinkle text-ink'
+                          : 'bg-white text-ink border border-periwinkle'
                       }`}
                     >
                       <Check className="w-3.5 h-3.5" />
@@ -1105,7 +1126,7 @@ export const ParentCareView: React.FC = () => {
                       onClick={() =>
                         setDrafts((prev) => prev.filter((d) => d.id !== draft.id))
                       }
-                      className="p-1.5 rounded-full bg-white text-[#E06D38] border border-[#E8E2D8] cursor-pointer"
+                      className="p-1.5 rounded-full bg-white text-coral-ink border border-periwinkle cursor-pointer"
                       aria-label="Remove draft step"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -1123,7 +1144,7 @@ export const ParentCareView: React.FC = () => {
                       )
                     )
                   }
-                  className="w-full rounded-xl bg-white px-3 py-2 text-sm font-bold text-[#0E5A54] border border-[#E8E2D8]"
+                  className="w-full rounded-xl bg-white px-3 py-2 text-sm font-bold text-ink border border-periwinkle"
                   placeholder="Step title"
                 />
                 <textarea
@@ -1136,7 +1157,7 @@ export const ParentCareView: React.FC = () => {
                     )
                   }
                   rows={2}
-                  className="w-full rounded-xl bg-white px-3 py-2 text-xs font-medium text-[#163835] border border-[#E8E2D8]"
+                  className="w-full rounded-xl bg-white px-3 py-2 text-xs font-medium text-ink border border-periwinkle"
                   placeholder="Step detail"
                 />
               </div>
@@ -1149,7 +1170,7 @@ export const ParentCareView: React.FC = () => {
               onClick={() =>
                 setDrafts((prev) => prev.map((d) => ({ ...d, approved: true })))
               }
-              className="rounded-xl bg-[#E6F4F1] px-3.5 py-2 text-xs font-bold text-[#0E5A54] cursor-pointer"
+              className="rounded-xl bg-mint-soft px-3.5 py-2 text-xs font-bold text-ink cursor-pointer"
             >
               Approve all
             </button>
@@ -1166,7 +1187,7 @@ export const ParentCareView: React.FC = () => {
                   },
                 ])
               }
-              className="rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-[#0E5A54] border border-[#E8E2D8] cursor-pointer"
+              className="rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-ink border border-periwinkle cursor-pointer"
             >
               + Add another step
             </button>
@@ -1176,7 +1197,7 @@ export const ParentCareView: React.FC = () => {
             type="button"
             disabled={approvedCount === 0}
             onClick={handleSaveApprovedDrafts}
-            className="w-full rounded-2xl bg-[#0E5A54] py-3.5 text-sm font-bold text-white disabled:opacity-40 cursor-pointer"
+            className="w-full rounded-2xl bg-periwinkle py-3.5 text-sm font-bold text-ink disabled:opacity-40 cursor-pointer"
           >
             {approvedCount === 0
               ? 'Approve steps to save'
@@ -1197,34 +1218,34 @@ export const HelpSheet: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       aria-modal="true"
       aria-labelledby="help-sheet-title"
     >
-      <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-[#FAF6F0] p-6 border border-[#E8E2D8] shadow-xl space-y-4">
+      <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-periwinkle-soft p-6 border border-periwinkle shadow-xl space-y-4">
         <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FDF0E6] px-3 py-1 text-xs font-bold text-[#E06D38]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-coral-soft px-3 py-1 text-xs font-bold text-coral-ink">
             Grown-up guide
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full p-1.5 text-[#556B68] hover:bg-white cursor-pointer"
+            className="rounded-full p-1.5 text-ink-soft hover:bg-white cursor-pointer"
             aria-label="Close help"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <h2 id="help-sheet-title" className="text-2xl font-extrabold text-[#0E5A54]">
+        <h2 id="help-sheet-title" className="text-2xl font-extrabold text-ink">
           Hand this to a grown-up
         </h2>
-        <p className="text-sm font-medium text-[#556B68]">
+        <p className="text-sm font-medium text-ink-soft">
           {store.childName || 'Your child'} may need help right now. Use your hospital discharge sheet for your care team’s phone number.
         </p>
 
-        <div className="rounded-2xl bg-[#FDF0E6] border border-[#F4D2BA] p-4 space-y-2">
-          <div className="flex items-center gap-2 text-sm font-extrabold text-[#E06D38]">
+        <div className="rounded-2xl bg-coral-soft border border-coral p-4 space-y-2">
+          <div className="flex items-center gap-2 text-sm font-extrabold text-coral-ink">
             <AlertTriangle className="w-4 h-4" />
             <span>Get help right away for:</span>
           </div>
-          <ul className="space-y-1.5 text-xs font-semibold text-[#163835]">
+          <ul className="space-y-1.5 text-xs font-semibold text-ink">
             <li>• Bright red blood from the mouth or nose</li>
             <li>• Trouble breathing or swallowing</li>
             <li>• Too sleepy or dizzy to drink small sips</li>
@@ -1232,12 +1253,12 @@ export const HelpSheet: React.FC<{ onClose: () => void }> = ({ onClose }) => {
           </ul>
         </div>
 
-        <div className="rounded-2xl bg-white border border-[#E8E2D8] p-4 space-y-2">
-          <div className="flex items-center gap-2 text-sm font-extrabold text-[#0E5A54]">
+        <div className="rounded-2xl bg-white border border-periwinkle p-4 space-y-2">
+          <div className="flex items-center gap-2 text-sm font-extrabold text-ink">
             <PhoneCall className="w-4 h-4" />
             <span>Call the care clinic today if:</span>
           </div>
-          <ul className="space-y-1.5 text-xs font-medium text-[#556B68]">
+          <ul className="space-y-1.5 text-xs font-medium text-ink-soft">
             <li>• {store.childName || 'Your child'} has not had fluids for several hours</li>
             <li>• Fever reaches 101.5°F (38.6°C) or higher</li>
             <li>• For cast care: fingers or toes feel cold, numb, tingly, or the cast gets wet</li>
@@ -1247,7 +1268,7 @@ export const HelpSheet: React.FC<{ onClose: () => void }> = ({ onClose }) => {
         <button
           type="button"
           onClick={onClose}
-          className="w-full rounded-2xl bg-[#0E5A54] py-3.5 text-sm font-bold text-white cursor-pointer"
+          className="w-full rounded-2xl bg-periwinkle py-3.5 text-sm font-bold text-ink cursor-pointer"
         >
           Close
         </button>
@@ -1288,23 +1309,23 @@ export const ProfileSheet: React.FC<{ onClose: () => void }> = ({ onClose }) => 
       aria-modal="true"
       aria-labelledby="profile-sheet-title"
     >
-      <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-[#FAF6F0] p-6 border border-[#E8E2D8] shadow-xl space-y-4">
+      <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-periwinkle-soft p-6 border border-periwinkle shadow-xl space-y-4">
         <div className="flex items-center justify-between">
           <button
             type="button"
             onClick={() => (isEditing ? setIsEditing(false) : onClose())}
-            className="text-sm font-bold text-[#0E5A54] cursor-pointer"
+            className="text-sm font-bold text-ink cursor-pointer"
           >
             {isEditing ? 'Cancel' : 'Close'}
           </button>
-          <h2 id="profile-sheet-title" className="text-base font-extrabold text-[#0E5A54]">
+          <h2 id="profile-sheet-title" className="text-base font-extrabold text-ink">
             {isEditing ? 'Edit profile' : 'Profile'}
           </h2>
           {!isEditing ? (
             <button
               type="button"
               onClick={() => setIsEditing(true)}
-              className="text-sm font-bold text-[#0E5A54] cursor-pointer"
+              className="text-sm font-bold text-ink cursor-pointer"
             >
               Edit
             </button>
@@ -1315,32 +1336,32 @@ export const ProfileSheet: React.FC<{ onClose: () => void }> = ({ onClose }) => 
 
         <div className="flex flex-col items-center text-center space-y-1.5">
           <EmmaAvatar size={72} />
-          <h3 className="text-2xl font-extrabold text-[#0E5A54]">
+          <h3 className="text-2xl font-extrabold text-ink">
             {store.childName || 'Your child'}
           </h3>
-          <p className="text-xs font-semibold text-[#556B68]">{store.childSummary}</p>
+          <p className="text-xs font-semibold text-ink-soft">{store.childSummary}</p>
         </div>
 
         {!isEditing ? (
           <div className="space-y-4">
-            <div className="rounded-2xl bg-white border border-[#E8E2D8] divide-y divide-[#EFEAE1] text-sm">
+            <div className="rounded-2xl bg-white border border-periwinkle divide-y divide-periwinkle-soft text-sm">
               <div className="px-4 py-3 flex justify-between">
-                <span className="font-semibold text-[#556B68]">Grown-up</span>
-                <span className="font-bold text-[#163835]">{store.parentName}</span>
+                <span className="font-semibold text-ink-soft">Grown-up</span>
+                <span className="font-bold text-ink">{store.parentName}</span>
               </div>
               <div className="px-4 py-3 flex justify-between">
-                <span className="font-semibold text-[#556B68]">Email</span>
-                <span className="font-bold text-[#163835]">{store.parentEmail}</span>
+                <span className="font-semibold text-ink-soft">Email</span>
+                <span className="font-bold text-ink">{store.parentEmail}</span>
               </div>
               <div className="px-4 py-3 flex justify-between">
-                <span className="font-semibold text-[#556B68]">Child</span>
-                <span className="font-bold text-[#163835]">
+                <span className="font-semibold text-ink-soft">Child</span>
+                <span className="font-bold text-ink">
                   {store.childName} ({store.childAge} yrs)
                 </span>
               </div>
               <div className="px-4 py-3 flex justify-between">
-                <span className="font-semibold text-[#556B68]">Focus</span>
-                <span className="font-bold text-[#163835]">{store.recoveryFocus}</span>
+                <span className="font-semibold text-ink-soft">Focus</span>
+                <span className="font-bold text-ink">{store.recoveryFocus}</span>
               </div>
             </div>
 
@@ -1351,7 +1372,7 @@ export const ProfileSheet: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                   onClose();
                   store.setChildModeUnlocked(true);
                 }}
-                className="rounded-2xl bg-white py-3 px-4 text-xs font-bold text-[#0E5A54] border border-[#E8E2D8] hover:bg-[#E6F4F1] flex items-center justify-center gap-1.5 cursor-pointer"
+                className="rounded-2xl bg-white py-3 px-4 text-xs font-bold text-ink border border-periwinkle hover:bg-mint-soft flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Users className="w-4 h-4" />
                 <span>Open Child's View</span>
@@ -1362,7 +1383,7 @@ export const ProfileSheet: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                   onClose();
                   store.openOnboardingFlow();
                 }}
-                className="rounded-2xl bg-white py-3 px-4 text-xs font-bold text-[#0E5A54] border border-[#E8E2D8] hover:bg-[#E6F4F1] flex items-center justify-center gap-1.5 cursor-pointer"
+                className="rounded-2xl bg-white py-3 px-4 text-xs font-bold text-ink border border-periwinkle hover:bg-mint-soft flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Compass className="w-4 h-4" />
                 <span>Replay Setup Tour</span>
@@ -1372,58 +1393,58 @@ export const ProfileSheet: React.FC<{ onClose: () => void }> = ({ onClose }) => 
         ) : (
           <form onSubmit={handleSave} className="space-y-3">
             <div>
-              <label className="block text-xs font-bold text-[#0E5A54] mb-1">Your name</label>
+              <label className="block text-xs font-bold text-ink mb-1">Your name</label>
               <input
                 type="text"
                 value={parentName}
                 onChange={(e) => setParentName(e.target.value)}
-                className="w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium border border-[#E8E2D8]"
+                className="w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium border border-periwinkle"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[#0E5A54] mb-1">Email</label>
+              <label className="block text-xs font-bold text-ink mb-1">Email</label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium border border-[#E8E2D8]"
+                className="w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium border border-periwinkle"
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-[#0E5A54] mb-1">Child's name</label>
+                <label className="block text-xs font-bold text-ink mb-1">Child's name</label>
                 <input
                   type="text"
                   value={childName}
                   onChange={(e) => setChildName(e.target.value)}
-                  className="w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium border border-[#E8E2D8]"
+                  className="w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium border border-periwinkle"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#0E5A54] mb-1">Child's age</label>
+                <label className="block text-xs font-bold text-ink mb-1">Child's age</label>
                 <input
                   type="number"
                   min={1}
                   max={17}
                   value={age}
                   onChange={(e) => setAge(parseInt(e.target.value, 10) || 7)}
-                  className="w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium border border-[#E8E2D8]"
+                  className="w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium border border-periwinkle"
                 />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-bold text-[#0E5A54] mb-1">
+              <label className="block text-xs font-bold text-ink mb-1">
                 Recovery focus
               </label>
               <input
                 type="text"
                 value={recovery}
                 onChange={(e) => setRecovery(e.target.value)}
-                className="w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium border border-[#E8E2D8]"
+                className="w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium border border-periwinkle"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[#0E5A54] mb-1">
+              <label className="block text-xs font-bold text-ink mb-1">
                 Child-mode lock password (optional update)
               </label>
               <input
@@ -1431,12 +1452,12 @@ export const ProfileSheet: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Leave blank to keep current password"
-                className="w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium border border-[#E8E2D8]"
+                className="w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium border border-periwinkle"
               />
             </div>
             <button
               type="submit"
-              className="w-full rounded-2xl bg-[#0E5A54] py-3 text-sm font-bold text-white cursor-pointer"
+              className="w-full rounded-2xl bg-periwinkle py-3 text-sm font-bold text-ink cursor-pointer"
             >
               Save profile
             </button>

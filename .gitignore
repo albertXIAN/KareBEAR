@@ -2,3 +2,7 @@
 xcuserdata/
 DerivedData/
 *.xcuserstate
+
+# Web app
+node_modules/
+dist/

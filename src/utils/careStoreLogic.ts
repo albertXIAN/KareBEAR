@@ -59,23 +59,31 @@ export interface BearMoodInfo {
 }
 
 export const THEME = {
-  bg: '#FAF6F0',
+  // Sampled palette (design/References/PALETTE.md). Swatches are light, so text uses the ink tones.
+  bg: '#DCE9FF',
   card: '#FFFFFF',
-  cream: '#F5EADF',
-  border: '#E8E2D8',
-  borderSoft: '#EFEAE1',
-  teal: '#0E5A54',
-  tealDark: '#0B4742',
-  tealSoft: '#E6F4F1',
-  tealBorder: '#BCE3DC',
-  terra: '#E06D38',
-  terraSoft: '#FDF0E6',
-  terraBorder: '#F4D2BA',
-  pinkSoft: '#FAF0F3',
-  pinkBorder: '#F4D0DC',
-  text: '#163835',
-  muted: '#556B68',
-  subtle: '#7E908D',
+  cream: '#FBEAFF',
+  border: '#ABCAFF',
+  borderSoft: '#DCE9FF',
+  teal: '#2B3340',
+  tealDark: '#2B3340',
+  tealSoft: '#E8FEEF',
+  tealBorder: '#ABCAFF',
+  terra: '#614443',
+  terraSoft: '#FFDFDE',
+  terraBorder: '#FFB3B1',
+  pinkSoft: '#FBEAFF',
+  pinkBorder: '#F5CCFF',
+  text: '#2B3340',
+  muted: '#3D4960',
+  subtle: '#3D4960',
+  swatchLilac: '#F5CCFF',
+  swatchMint: '#C9FDD9',
+  swatchBlue: '#ABCAFF',
+  swatchCoral: '#FFB3B1',
+  swatchButter: '#FFE4AE',
+  mintInk: '#405145',
+  coralInk: '#614443',
 } as const;
 
 export const PUPPY_GOAL = 17;
@@ -94,8 +102,8 @@ export function getBearMood(wellness: number, companionName: string): BearMoodIn
         level: 3,
         title: `${safeName} feels bright`,
         detail: `Care steps are helping. ${safeName} can bounce.`,
-        color: '#1B8A4A',
-        soft: '#E7F6EC',
+        color: THEME.mintInk,
+        soft: THEME.swatchMint,
       };
     case 2:
       return {
@@ -103,8 +111,8 @@ export function getBearMood(wellness: number, companionName: string): BearMoodIn
         level: 2,
         title: `${safeName} feels steady`,
         detail: `${safeName} is okay. The next care step keeps it that way.`,
-        color: THEME.teal,
-        soft: THEME.tealSoft,
+        color: THEME.text,
+        soft: THEME.swatchBlue,
       };
     case 1:
       return {
@@ -112,8 +120,8 @@ export function getBearMood(wellness: number, companionName: string): BearMoodIn
         level: 1,
         title: `${safeName} is getting tired`,
         detail: `A care step is waiting. ${safeName} needs help soon.`,
-        color: '#C47B12',
-        soft: '#FBF3E0',
+        color: THEME.coralInk,
+        soft: THEME.swatchButter,
       };
     default:
       return {
@@ -121,8 +129,8 @@ export function getBearMood(wellness: number, companionName: string): BearMoodIn
         level: 0,
         title: `${safeName} is feeling sick`,
         detail: `A missed care step took stars away. Help ${safeName} feel better.`,
-        color: '#C4483A',
-        soft: '#FDECEA',
+        color: THEME.coralInk,
+        soft: THEME.swatchCoral,
       };
   }
 }
