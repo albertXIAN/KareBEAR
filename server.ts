@@ -16,7 +16,10 @@ async function startServer() {
   });
 
   // Server-side Gemini care step extraction with deterministic local fallback
+  // Privacy: the transcript lives only in this request. It is never written to disk,
+  // a database or the logs, and the response must not be cached.
   app.post('/api/extract-steps', async (req, res) => {
+    res.set('Cache-Control', 'no-store');
     const transcript = typeof req.body?.transcript === 'string' ? req.body.transcript.trim() : '';
     const recoveryFocus = typeof req.body?.recoveryFocus === 'string' ? req.body.recoveryFocus.trim() : 'recovery';
 
@@ -75,7 +78,9 @@ ${transcript}
           }
         }
       } catch (err) {
-        console.warn('Gemini extraction fallback to deterministic local parser:', err);
+        // Log only the error type: provider errors can echo the request, which holds the transcript.
+        const name = err instanceof Error ? err.name : 'UnknownError';
+        console.warn(`Gemini extraction failed (${name}); using the local parser.`);
       }
     }
 

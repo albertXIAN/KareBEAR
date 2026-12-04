@@ -9,7 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "tsc --noEmit",
-    "test": "tsx --test src/utils/careStoreLogic.test.ts"
+    "test": "tsx --test src/utils/careStoreLogic.test.ts src/utils/moodLog.test.ts"
   },
   "dependencies": {
     "@google/genai": "^1.15.0",

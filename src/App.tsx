@@ -10,9 +10,10 @@ import {
 } from './components/ParentViews.tsx';
 import { QuestHomeView } from './components/ChildViews.tsx';
 import { OnboardingView } from './components/OnboardingView.tsx';
-import { Calendar, Star, HeartHandshake, Sparkles } from 'lucide-react';
+import { LogBookView } from './components/LogBook.tsx';
+import { Calendar, Star, HeartHandshake, Sparkles, BookHeart } from 'lucide-react';
 
-type ParentTab = 'schedule' | 'rewards' | 'care';
+type ParentTab = 'schedule' | 'rewards' | 'log' | 'care';
 
 const MainAppShell: React.FC = () => {
   const store = useCareStore();
@@ -35,23 +36,26 @@ const MainAppShell: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <div className="cozy-room" aria-hidden="true" />
+      <div className="print:hidden">
       <KareHeader
         onOpenHelp={() => setShowHelp(true)}
         onOpenProfile={() => setShowProfile(true)}
       />
+      </div>
 
       <main className="flex-1 overflow-y-auto pb-20">
         {tab === 'schedule' && (
           <ScheduleView onOpenCareTab={() => setTab('care')} />
         )}
         {tab === 'rewards' && <RewardsBearView showsParentTools={true} />}
+        {tab === 'log' && <LogBookView />}
         {tab === 'care' && <ParentCareView />}
       </main>
 
       {/* Parent Bottom Navigation Bar */}
       <nav
         aria-label="Parent navigation"
-        className="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-periwinkle flex px-2 py-1.5 z-30"
+        className="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-periwinkle flex px-2 py-1.5 z-30 print:hidden"
       >
         <button
           type="button"
@@ -73,6 +77,18 @@ const MainAppShell: React.FC = () => {
         >
           <Star className="w-5 h-5" />
           <span>Rewards</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setTab('log')}
+          aria-current={tab === 'log' ? 'page' : undefined}
+          className={`flex-1 mx-1 py-2 rounded-full flex flex-col items-center justify-center gap-1 text-xs font-bold cursor-pointer transition-colors ${
+            tab === 'log' ? 'bg-lilac-soft text-ink' : 'text-ink-soft hover:bg-periwinkle-soft'
+          }`}
+        >
+          <BookHeart className="w-5 h-5" />
+          <span>Log book</span>
         </button>
 
         <button

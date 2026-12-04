@@ -4,6 +4,7 @@ import { StoryPage, StoryChoice, Dose } from '../utils/careStoreLogic.ts';
 import { BearBadge, NameBearButton } from './BearArt.tsx';
 import { StoryAnimation } from './StoryAnimation.tsx';
 import { StoryDemoLibrary } from './StoryDemoLibrary.tsx';
+import { FeelingsCheckIn } from './FeelingsCheckIn.tsx';
 import { animationSceneForPage } from '../utils/storyAnimations.ts';
 import {
   Volume2,
@@ -849,6 +850,7 @@ export const QuestHubView: React.FC<{
 
       {/* Activities & To-Dos Column */}
       <div className="md:col-span-7 space-y-4">
+        <FeelingsCheckIn />
         <button type="button" onClick={openDemos} className="w-full rounded-3xl bg-periwinkle p-5 text-left text-ink flex items-center gap-4 cursor-pointer hover:bg-periwinkle-strong">
           <span className="h-14 w-14 shrink-0 rounded-2xl bg-white/15 flex items-center justify-center"><Play size={26} aria-hidden="true" /></span>
           <span className="flex-1"><span className="block text-xl font-extrabold">Watch with {store.companionName}</span><span className="block text-sm mt-1 text-ink-soft">See the cuff, IV, mask and medicine in action.</span></span>

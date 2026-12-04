@@ -16,6 +16,7 @@ import {
   SAMPLE_TONSILLECTOMY_STEPS,
   SAMPLE_CAST_CARE_STEPS,
 } from '../utils/careStoreLogic.ts';
+import { MoodEntry, createMoodEntry, sanitizeMoodLog } from '../utils/moodLog.ts';
 
 interface CareStoreState {
   stars: number;
@@ -56,6 +57,10 @@ interface CareStoreState {
   unlockedBadgeCount: number;
   childSummary: string;
   hasPassword: boolean;
+  /** Feelings log, newest first. Kept only in this browser's storage. */
+  moodLog: MoodEntry[];
+  /** Grown-up has read how recordings and transcripts are handled. */
+  recordingNoticeAccepted: boolean;
 }
 
 interface CareStoreActions {
@@ -105,6 +110,10 @@ interface CareStoreActions {
   beginNewAccount: () => void;
   openOnboardingFlow: () => void;
   trailingLabelForDose: (dose: Dose) => string;
+  addMoodEntry: (input: Omit<MoodEntry, 'id' | 'at'>) => MoodEntry;
+  removeMoodEntry: (id: string) => void;
+  clearMoodLog: () => void;
+  setRecordingNoticeAccepted: (accepted: boolean) => void;
 }
 
 type CareStoreContextValue = CareStoreState & CareStoreActions;
@@ -176,6 +185,10 @@ export const CareStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const [storyMissCounts, setStoryMissCounts] = useState<Record<string, number>>(
     saved?.storyMissCounts ?? {}
   );
+  const [recordingNoticeAccepted, setRecordingNoticeAccepted] = useState<boolean>(
+    saved?.recordingNoticeAccepted === true
+  );
+  const [moodLog, setMoodLog] = useState<MoodEntry[]>(() => sanitizeMoodLog(saved?.moodLog));
 
   useEffect(() => {
     try {
@@ -206,6 +219,8 @@ export const CareStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           clearedStoryIDs,
           talkWithParentIDs,
           storyMissCounts,
+          moodLog,
+          recordingNoticeAccepted,
         })
       );
     } catch {
@@ -236,6 +251,8 @@ export const CareStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     clearedStoryIDs,
     talkWithParentIDs,
     storyMissCounts,
+    moodLog,
+    recordingNoticeAccepted,
   ]);
 
   const companionName = useMemo(() => {
@@ -509,6 +526,18 @@ export const CareStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     setDidFinishOnboarding(false);
   };
 
+  const addMoodEntry: CareStoreActions['addMoodEntry'] = (input) => {
+    const entry = createMoodEntry(input);
+    setMoodLog((prev) => [entry, ...prev]);
+    return entry;
+  };
+
+  const removeMoodEntry = (id: string) => {
+    setMoodLog((prev) => prev.filter((e) => e.id !== id));
+  };
+
+  const clearMoodLog = () => setMoodLog([]);
+
   const trailingLabelForDose = (dose: Dose): string => {
     if (dose.status === 'done') return 'Done';
     if (dose.status === 'due') return snoozed ? 'In 10m' : 'Now';
@@ -586,6 +615,12 @@ export const CareStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     beginNewAccount,
     openOnboardingFlow,
     trailingLabelForDose,
+    moodLog,
+    addMoodEntry,
+    removeMoodEntry,
+    clearMoodLog,
+    recordingNoticeAccepted,
+    setRecordingNoticeAccepted,
   };
 
   return <CareStoreContext.Provider value={value}>{children}</CareStoreContext.Provider>;

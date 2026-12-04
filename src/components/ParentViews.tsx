@@ -28,6 +28,7 @@ import {
   ShieldCheck,
   BookOpen,
   Compass,
+  Lock,
 } from 'lucide-react';
 
 export const KareHeader: React.FC<{
@@ -555,6 +556,47 @@ export const RewardsBearView: React.FC<{
   );
 };
 
+/** Tells the grown-up exactly where the recording and transcript go, and that the transcript is deleted. */
+const TranscriptPrivacyNotice: React.FC = () => {
+  const store = useCareStore();
+  return (
+    <section
+      aria-labelledby="transcript-privacy-title"
+      className="rounded-3xl border border-periwinkle bg-periwinkle-soft p-4 space-y-2.5"
+    >
+      <h4 id="transcript-privacy-title" className="flex items-center gap-2 text-[15px] font-extrabold text-ink">
+        <Lock className="w-4 h-4" aria-hidden="true" />
+        Privacy: your recording and transcript
+      </h4>
+      <ul className="space-y-1.5 text-[13px] font-medium text-ink list-disc pl-5">
+        <li>
+          KareBEAR does not save audio. Your browser's speech recognition turns speech into text. Some browsers, such as Chrome, use an online speech service to do this.
+        </li>
+        <li>
+          The transcript is used only to find the care steps. It is sent to the KareBEAR server for this, and, when AI extraction is turned on, to Google's Gemini service.
+        </li>
+        <li>
+          <strong>The transcript is deleted as soon as the care steps are found.</strong> KareBEAR does not store it. Only the steps you review and approve are saved, on this device.
+        </li>
+      </ul>
+      {store.recordingNoticeAccepted ? (
+        <p className="flex items-center gap-1.5 text-xs font-bold text-mint-ink">
+          <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+          You have read this notice.
+        </p>
+      ) : (
+        <button
+          type="button"
+          onClick={() => store.setRecordingNoticeAccepted(true)}
+          className="w-full rounded-2xl bg-periwinkle py-3 text-sm font-bold text-ink hover:bg-periwinkle-strong cursor-pointer"
+        >
+          I understand. Continue
+        </button>
+      )}
+    </section>
+  );
+};
+
 /** Same wording as TranscriptGroundingNote on iOS (ParentCare.swift). */
 const TranscriptGroundingNote: React.FC<{ compact?: boolean }> = ({ compact = false }) => (
   <div
@@ -589,6 +631,7 @@ export const ParentCareView: React.FC = () => {
   const [extractSource, setExtractSource] = useState<'gemini' | 'local' | null>(null);
   const [drafts, setDrafts] = useState<DraftInstruction[]>([]);
   const [statusMessage, setStatusMessage] = useState('');
+  const [transcriptDeleted, setTranscriptDeleted] = useState(false);
 
   const handleSaveManual = (e: React.FormEvent) => {
     e.preventDefault();
@@ -612,6 +655,7 @@ export const ParentCareView: React.FC = () => {
   };
 
   const handleToggleMic = () => {
+    if (!store.recordingNoticeAccepted) return;
     if (isRecording) {
       setIsRecording(false);
       return;
@@ -652,7 +696,7 @@ export const ParentCareView: React.FC = () => {
   };
 
   const handleExtractSteps = async () => {
-    if (!transcript.trim()) return;
+    if (!transcript.trim() || !store.recordingNoticeAccepted) return;
     setIsExtracting(true);
     setStatusMessage('');
     try {
@@ -677,9 +721,13 @@ export const ParentCareView: React.FC = () => {
           approved: false,
         }))
       );
+      // Privacy: the transcript is only needed to find the steps. Delete it now;
+      // only the steps the grown-up approves are kept.
+      setTranscript('');
+      setTranscriptDeleted(true);
       setSubScreen('review');
     } catch {
-      setStatusMessage('Could not extract steps right now.');
+      setStatusMessage('Could not extract steps right now. The transcript is still on this screen so you can try again.');
     } finally {
       setIsExtracting(false);
     }
@@ -1002,13 +1050,18 @@ export const ParentCareView: React.FC = () => {
             <h3 className="text-xl font-extrabold text-ink">Record a care conversation</h3>
             <button
               type="button"
-              onClick={() => setSubScreen('home')}
+              onClick={() => {
+                setTranscript('');
+                setIsRecording(false);
+                setSubScreen('home');
+              }}
               className="text-xs font-bold text-ink cursor-pointer"
             >
               Cancel
             </button>
           </div>
           <TranscriptGroundingNote compact />
+          <TranscriptPrivacyNotice />
           <p className="text-xs font-medium text-ink-soft">
             Record spoken discharge instructions or edit the transcript below. Next, you will review and approve each extracted step before saving.
           </p>
@@ -1017,7 +1070,8 @@ export const ParentCareView: React.FC = () => {
             <button
               type="button"
               onClick={handleToggleMic}
-              className={`inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-bold transition cursor-pointer ${
+              disabled={!store.recordingNoticeAccepted}
+              className={`disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-bold transition cursor-pointer ${
                 isRecording
                   ? 'bg-coral text-ink'
                   : 'bg-mint-soft text-ink hover:bg-mint'
@@ -1045,7 +1099,7 @@ export const ParentCareView: React.FC = () => {
 
           <button
             type="button"
-            disabled={isExtracting || !transcript.trim()}
+            disabled={isExtracting || !transcript.trim() || !store.recordingNoticeAccepted}
             onClick={handleExtractSteps}
             className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-periwinkle py-3.5 text-sm font-bold text-ink disabled:opacity-40 cursor-pointer"
           >
@@ -1070,12 +1124,22 @@ export const ParentCareView: React.FC = () => {
             </div>
             <button
               type="button"
-              onClick={() => setSubScreen('record')}
+              onClick={() => {
+                setDrafts([]);
+                setSubScreen('record');
+              }}
               className="text-xs font-bold text-ink cursor-pointer"
             >
-              Back
+              Start over
             </button>
           </div>
+
+          {transcriptDeleted && (
+            <p role="status" className="flex items-start gap-2 rounded-2xl bg-mint-soft border border-mint px-3 py-2 text-xs font-bold text-mint-ink">
+              <Lock className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+              <span>The transcript has been deleted. Only the steps you approve below will be saved.</span>
+            </p>
+          )}
 
           {extractSource && (
             <div className="inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-3 py-1 text-[11px] font-bold text-ink">
