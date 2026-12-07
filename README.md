@@ -1,8 +1,8 @@
 # KareBEAR Netlify app
 
-The React web app and its server-side Netlify Functions live on `codex/netlify-app`. This branch includes the December 4 web updates: feelings check-ins, the parent logbook, transcript privacy controls, the pastel design, and Netlify deployment support.
+The React web app and its server-side Netlify Functions live on `netlify-app`. This branch includes the December 4 web updates: feelings check-ins, the parent logbook, transcript privacy controls, the pastel design, and Netlify deployment support.
 
-The native SwiftUI project lives separately on `codex/ios-app`. Each branch builds independently. Make platform changes on the matching branch; merging one platform branch into the other would restore the combined project.
+The native SwiftUI project lives separately on `ios-app`. Each branch builds independently. Make platform changes on the matching branch; merging one platform branch into the other would restore the combined project.
 
 ## Run locally
 
@@ -30,7 +30,7 @@ npm run build
 
 ## Deploy to Netlify
 
-Connect this repository to a Netlify site and select **`codex/netlify-app` as the production branch**. Use the repository root as the base directory. The checked-in `netlify.toml` configures:
+Connect this repository to a Netlify site and select **`netlify-app` as the production branch**. Use the repository root as the base directory. The checked-in `netlify.toml` configures:
 
 - Build command: `npm run build`.
 - Publish directory: `dist`.
