@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, HeartPulse, Droplets, Wind, Pill } from 'lucide-react';
 import { StoryAnimation } from './StoryAnimation.tsx';
+import { StoryTranscriptToggle } from './StoryTranscriptToggle.tsx';
 import { STORY_ANIMATIONS, StoryAnimationScene } from '../utils/storyAnimations.ts';
 import { useCareStore } from '../context/CareStoreContext.tsx';
 
@@ -42,7 +43,8 @@ export function StoryDemoLibrary({ onHome }: { onHome: () => void }) {
         </button>)}
       </div>
       <div className="max-w-2xl mx-auto rounded-3xl border border-periwinkle bg-white p-3 sm:p-6 shadow-sm">
-        <StoryAnimation key={scene} scene={scene} bearName={store.companionName} onNarrate={narrate} onStopNarration={stopNarration} />
+        <div className="mb-3 flex justify-end"><StoryTranscriptToggle /></div>
+        <StoryAnimation transcriptVisible={store.storyTranscriptVisible} key={scene} scene={scene} bearName={store.companionName} onNarrate={narrate} onStopNarration={stopNarration} />
       </div>
       <details className="rounded-2xl border border-periwinkle bg-white p-4">
         <summary className="min-h-11 flex items-center font-bold text-ink cursor-pointer">More stories to explore</summary>

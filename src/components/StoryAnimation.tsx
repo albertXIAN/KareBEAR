@@ -9,6 +9,7 @@ type StoryAnimationProps = {
   onNarrate: (text: string) => void;
   onStopNarration: () => void;
   pauseToken?: number;
+  transcriptVisible?: boolean;
 };
 
 type Point = { x: number; y: number };
@@ -247,7 +248,7 @@ function OtherScene({ scene, step }: { scene: StoryAnimationScene; step: number 
   </>;
 }
 
-export function StoryAnimation({ scene, bearName, onNarrate, onStopNarration, pauseToken = 0 }: StoryAnimationProps) {
+export function StoryAnimation({ scene, bearName, onNarrate, onStopNarration, pauseToken = 0, transcriptVisible = true }: StoryAnimationProps) {
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -335,10 +336,10 @@ export function StoryAnimation({ scene, bearName, onNarrate, onStopNarration, pa
           : <OtherScene scene={scene} step={step} />}
       </svg>
     </div>
-    <div className="story-animation-step" aria-live={playing ? 'off' : 'polite'} aria-atomic="true">
+    <div className={`story-animation-step ${transcriptVisible ? '' : 'story-animation-step--compact'}`} aria-live={playing ? 'off' : 'polite'} aria-atomic="true">
       <p className="story-animation-count">Step {step + 1} of {animation.steps.length}</p>
       <h4>{substitute(currentStep.title)}</h4>
-      <p>{substitute(currentStep.caption)}</p>
+      <p hidden={!transcriptVisible}>{substitute(currentStep.caption)}</p>
     </div>
     <div className="story-animation-progress" aria-hidden="true">{animation.steps.map((_, i) => <span key={i} className={i <= step ? 'is-complete' : ''} />)}</div>
     <div className="story-animation-controls">

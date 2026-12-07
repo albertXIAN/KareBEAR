@@ -12,6 +12,7 @@
 .story-animation-stage svg { display: block; width: 100%; height: auto; }
 .story-art-motion { transition: transform 1.1s ease-in-out, opacity .7s ease-in-out, d 1.1s ease-in-out, cx 1.1s ease-in-out, cy 1.1s ease-in-out, y 1.1s ease-in-out, width 1.1s ease-in-out, fill .8s ease-in-out; }
 .story-animation-step { padding: 16px 18px 10px; min-height: 132px; }
+.story-animation-step--compact { min-height: 0; }
 .story-animation-step .story-animation-count { margin: 0 0 5px; font-size: 12px; font-weight: 800; color: var(--color-ink-soft); }
 .story-animation-step h4 { margin: 0 0 6px; font-size: 18px; line-height: 1.35; font-weight: 800; }
 .story-animation-step p { margin: 0; font-size: 16px; line-height: 1.55; }

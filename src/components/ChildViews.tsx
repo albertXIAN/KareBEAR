@@ -4,6 +4,7 @@ import { StoryPage, StoryChoice, Dose } from '../utils/careStoreLogic.ts';
 import { BearBadge, NameBearButton } from './BearArt.tsx';
 import { StoryAnimation } from './StoryAnimation.tsx';
 import { StoryDemoLibrary } from './StoryDemoLibrary.tsx';
+import { StoryTranscriptToggle } from './StoryTranscriptToggle.tsx';
 import { FeelingsCheckIn } from './FeelingsCheckIn.tsx';
 import { animationSceneForPage } from '../utils/storyAnimations.ts';
 import {
@@ -264,7 +265,8 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
           )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {phase !== 'done' && <StoryTranscriptToggle />}
           <span className="text-xs font-bold text-ink-soft bg-white px-3 py-1 rounded-full border border-periwinkle">
             {phase === 'done' ? 'Complete' : `Page ${index + 1} of ${pages.length}`}
           </span>
@@ -358,7 +360,7 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
               {heading}
             </span>
             {phase === 'reading' && animationScene ? (
-              <StoryAnimation key={page.id} pauseToken={animationPauseToken} scene={animationScene} bearName={store.companionName} onNarrate={speakText} onStopNarration={stopSpeech} />
+              <StoryAnimation key={page.id} transcriptVisible={store.storyTranscriptVisible} pauseToken={animationPauseToken} scene={animationScene} bearName={store.companionName} onNarrate={speakText} onStopNarration={stopSpeech} />
             ) : (
               <BearBadge size={phase === 'reading' ? 148 : 80} showsStatus speaking={speaking} variant={page.id.startsWith('prep-') ? 'doctor' : 'sit'} />
             )}
@@ -385,11 +387,13 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
 
               {phase === 'reading' ? (
                 <>
-                  <p className="text-lg font-semibold text-ink leading-relaxed">
-                    “{page.speech}”
-                  </p>
-                  <div className="rounded-2xl bg-periwinkle-soft p-3.5 border border-periwinkle">
-                    <p className="text-sm font-medium text-ink-soft">{page.more}</p>
+                  <div hidden={!store.storyTranscriptVisible} className="space-y-4">
+                    <p className="text-lg font-semibold text-ink leading-relaxed">
+                      “{page.speech}”
+                    </p>
+                    <div className="rounded-2xl bg-periwinkle-soft p-3.5 border border-periwinkle">
+                      <p className="text-sm font-medium text-ink-soft">{page.more}</p>
+                    </div>
                   </div>
 
                   {/* Interactive "Try it" activity card for Pre-Op pages */}
@@ -510,7 +514,7 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
                       <p className="text-sm font-extrabold text-coral-ink">
                         Let’s use a clue
                       </p>
-                      <p className="text-base font-medium text-ink">{page.speech} {page.more}</p>
+                      <p hidden={!store.storyTranscriptVisible} className="text-base font-medium text-ink">{page.speech} {page.more}</p>
                       <div className="flex flex-wrap gap-2">
                         <button type="button" onClick={() => speakText(`${page.speech} ${page.more}`)} className="min-h-11 rounded-xl border border-coral bg-white px-4 py-2 text-sm font-bold text-ink cursor-pointer">Hear the clue</button>
                         <button type="button" onClick={() => {

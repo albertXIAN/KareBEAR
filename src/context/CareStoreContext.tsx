@@ -54,6 +54,7 @@ interface CareStoreState {
   storyPages: StoryPage[];
   prepPages: StoryPage[];
   storyFinished: boolean;
+  storyTranscriptVisible: boolean;
   unlockedBadgeCount: number;
   childSummary: string;
   hasPassword: boolean;
@@ -67,6 +68,7 @@ interface CareStoreActions {
   setShowPuppyCelebration: (show: boolean) => void;
   setChildModeUnlocked: (unlocked: boolean) => void;
   setPrepGameEnabled: (enabled: boolean) => void;
+  setStoryTranscriptVisible: (visible: boolean) => void;
   setCareStage: (stage: 'pre' | 'post') => void;
   renameBear: (name: string) => void;
   tookMedicine: () => void;
@@ -162,6 +164,9 @@ export const CareStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const [recoveryFocus, setRecoveryFocus] = useState<string>(saved?.recoveryFocus ?? 'Tonsillectomy');
   const [careStage, setCareStage] = useState<'pre' | 'post'>(saved?.careStage ?? 'post');
   const [prepGameEnabled, setPrepGameEnabled] = useState<boolean>(saved?.prepGameEnabled ?? true);
+  const [storyTranscriptVisible, setStoryTranscriptVisible] = useState<boolean>(
+    saved?.storyTranscriptVisible !== false
+  );
 
   const [didFinishOnboarding, setDidFinishOnboarding] = useState<boolean>(
     startInOnboard ? false : saved?.didFinishOnboarding ?? true
@@ -209,6 +214,7 @@ export const CareStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           recoveryFocus,
           careStage,
           prepGameEnabled,
+          storyTranscriptVisible,
           didFinishOnboarding,
           isLoggedIn,
           childModeUnlocked,
@@ -253,6 +259,7 @@ export const CareStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     storyMissCounts,
     moodLog,
     recordingNoticeAccepted,
+    storyTranscriptVisible,
   ]);
 
   const companionName = useMemo(() => {
@@ -580,12 +587,14 @@ export const CareStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     storyPages,
     prepPages,
     storyFinished,
+    storyTranscriptVisible,
     unlockedBadgeCount,
     childSummary,
     hasPassword: passwordRecord.length > 0,
     setShowPuppyCelebration,
     setChildModeUnlocked,
     setPrepGameEnabled,
+    setStoryTranscriptVisible,
     setCareStage,
     renameBear,
     tookMedicine,
