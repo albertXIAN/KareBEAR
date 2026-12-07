@@ -6,10 +6,10 @@ import { STORY_ANIMATIONS, StoryAnimationScene } from '../utils/storyAnimations.
 import { useCareStore } from '../context/CareStoreContext.tsx';
 
 const FEATURED = [
-  { scene: 'cuff', label: 'Blood pressure', detail: 'Wrap, squeeze, release', Icon: HeartPulse },
-  { scene: 'iv', label: 'The IV', detail: 'Bag, tube and helping hands', Icon: Droplets },
-  { scene: 'mask', label: 'The mask', detail: 'Meet it, then breathe', Icon: Wind },
-  { scene: 'medicine', label: 'Liquid medicine', detail: 'A grown-up helps', Icon: Pill },
+  { scene: 'cuff', label: 'Blood pressure', Icon: HeartPulse },
+  { scene: 'iv', label: 'The IV', Icon: Droplets },
+  { scene: 'mask', label: 'The mask', Icon: Wind },
+  { scene: 'medicine', label: 'Liquid medicine', Icon: Pill },
 ] as const;
 
 export function StoryDemoLibrary({ onHome }: { onHome: () => void }) {
@@ -30,16 +30,10 @@ export function StoryDemoLibrary({ onHome }: { onHome: () => void }) {
   return <main className="min-h-screen cozy-wash px-4 py-5 sm:p-8">
     <div className="max-w-5xl mx-auto space-y-5">
       <button onClick={() => { stopNarration(); onHome(); }} type="button" className="min-h-12 inline-flex items-center gap-2 rounded-full border border-periwinkle bg-white px-4 font-bold text-ink cursor-pointer"><ArrowLeft size={20} />Back to Play</button>
-      <div>
-        <p className="text-sm font-extrabold uppercase tracking-wider text-coral-ink">Little stories, one step at a time</p>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-ink mt-2">Watch with {store.companionName}</h1>
-        <p className="text-base text-ink-soft mt-2">Choose a story. You can pause, listen, or watch it again.</p>
-      </div>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3" role="group" aria-label="Choose a demonstration">
-        {FEATURED.map(({ scene: value, label, detail, Icon }) => <button type="button" key={value} aria-pressed={scene === value} onClick={() => { stopNarration(); setScene(value); }} className={`rounded-2xl border-2 p-4 text-left cursor-pointer ${scene === value ? 'border-periwinkle-deep bg-mint-soft' : 'border-periwinkle bg-white hover:border-periwinkle-deep'}`}>
+        {FEATURED.map(({ scene: value, label, Icon }) => <button type="button" key={value} aria-pressed={scene === value} onClick={() => { stopNarration(); setScene(value); }} className={`rounded-2xl border-2 p-4 text-left cursor-pointer ${scene === value ? 'border-periwinkle-deep bg-mint-soft' : 'border-periwinkle bg-white hover:border-periwinkle-deep'}`}>
           <Icon aria-hidden="true" size={25} className="text-ink mb-3" />
           <span className="block font-extrabold text-lg text-ink">{label}</span>
-          <span className="block text-sm text-ink-soft mt-1">{detail}</span>
         </button>)}
       </div>
       <div className="max-w-2xl mx-auto rounded-3xl border border-periwinkle bg-white p-3 sm:p-6 shadow-sm">
