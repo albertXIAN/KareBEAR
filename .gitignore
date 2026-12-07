@@ -7,3 +7,12 @@ DerivedData/
 node_modules/
 dist/
 .netlify/
+
+# Local environment configuration
+.env
+.env.*
+!.env.example
+
+# Local iOS configuration retained when switching platform branches
+/KareBear/
+/KareBear.xcodeproj/

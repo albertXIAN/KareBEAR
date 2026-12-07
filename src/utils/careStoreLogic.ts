@@ -59,7 +59,7 @@ export interface BearMoodInfo {
 }
 
 export const THEME = {
-  // Sampled palette (design/References/PALETTE.md). Swatches are light, so text uses the ink tones.
+  // Pastel swatches are light, so text uses the ink tones.
   bg: '#DCE9FF',
   card: '#FFFFFF',
   cream: '#FBEAFF',

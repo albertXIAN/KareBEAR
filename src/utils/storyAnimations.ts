@@ -1,5 +1,5 @@
 // Each scene is a short, supervised demonstration, not a care-plan instruction.
-// Keep these captions in sync with StoryAnimation.swift.
+// Four-part demonstrations for the web care stories.
 export const STORY_ANIMATIONS = {
   cuff: {
     title: 'The blood pressure cuff',

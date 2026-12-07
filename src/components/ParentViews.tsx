@@ -597,7 +597,7 @@ const TranscriptPrivacyNotice: React.FC = () => {
   );
 };
 
-/** Same wording as TranscriptGroundingNote on iOS (ParentCare.swift). */
+/** Explains how extracted care steps relate to the original transcript. */
 const TranscriptGroundingNote: React.FC<{ compact?: boolean }> = ({ compact = false }) => (
   <div
     role="note"
